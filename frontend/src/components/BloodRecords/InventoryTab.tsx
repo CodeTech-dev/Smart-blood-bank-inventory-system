@@ -10,17 +10,6 @@ import { InventoryTabProps, InventoryItem } from "./types"
 import { getStatusBadge, filterInventoryData } from "./utils"
 import Pagination from "@/components/Pagination"
 
-/**
- * InventoryTab Component
- *
- * Displays and manages blood inventory with:
- * - Filtering by blood group and status
- * - Data table with status badges
- * - Statistics cards showing total stock, shortages, and temperature
- * - Action menu for edit/delete operations
- *
- * Props are passed from parent BloodRecordsPage component
- */
 export default function InventoryTab({ onAddClick }: InventoryTabProps) {
   // Local state for filters
   const [bloodGroupFilter, setBloodGroupFilter] = useFilters("all")

@@ -6,17 +6,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { BLOOD_GROUPS, BLOOD_COMPONENTS, INVENTORY_STATUSES } from "../constants"
 import { InventoryFormProps } from "../types"
 
-/**
- * InventoryForm Component
- *
- * Collects data for adding/editing blood inventory items.
- * Features:
- * - Blood group and component selection
- * - Quantity input with auto-populated expiry date (35 days from collection)
- * - Status selection
- * - Cancel/Save buttons
- * - Required field validation indicators
- */
 export default function InventoryForm({
   formData,
   setFormData,
