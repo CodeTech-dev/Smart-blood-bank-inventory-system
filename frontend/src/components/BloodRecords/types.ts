@@ -1,0 +1,94 @@
+// Tab type definition
+export type Tab = "inventory" | "donations" | "transfusions"
+
+// Form data shared across all tabs
+export interface FormData {
+  // Inventory fields
+  bloodGroup: string
+  component: string
+  quantity: string
+  collectionDate: string
+  expiryDate: string
+  status: string
+
+  // Donation fields
+  donorId: string
+  volume: string
+  donationDate: string
+  screeningStatus: string
+
+  // Transfusion fields
+  patientId: string
+  unitsUsed: string
+  dateTime: string
+  ward: string
+  doctor: string
+}
+
+// Inventory item interface
+export interface InventoryItem {
+  id: number
+  bloodGroup: string
+  component: string
+  quantity: number
+  collectionDate: string
+  expiryDate: string
+  status: string
+}
+
+// Donation item interface
+export interface DonationItem {
+  id: number
+  donorId: string
+  bloodGroup: string
+  volume: number
+  donationDate: string
+  screeningStatus: string
+}
+
+// Transfusion item interface
+export interface TransfusionItem {
+  id: number
+  patientId: string
+  bloodGroup: string
+  unitsUsed: number
+  dateTime: string
+  ward: string
+  doctor: string
+}
+
+// Props for each tab component
+export interface InventoryTabProps {
+  onAddClick: () => void
+}
+
+export interface DonationsTabProps {
+  onAddClick: () => void
+}
+
+export interface TransfusionsTabProps {
+  onAddClick: () => void
+}
+
+// Props for form components
+export interface InventoryFormProps {
+  formData: FormData
+  setFormData: React.Dispatch<React.SetStateAction<FormData>>
+  handleCollectionDateChange: (date: string) => void
+  onClose: () => void
+  onSave: () => void
+}
+
+export interface DonationFormProps {
+  formData: FormData
+  setFormData: React.Dispatch<React.SetStateAction<FormData>>
+  onClose: () => void
+  onSave: () => void
+}
+
+export interface TransfusionFormProps {
+  formData: FormData
+  setFormData: React.Dispatch<React.SetStateAction<FormData>>
+  onClose: () => void
+  onSave: () => void
+}
