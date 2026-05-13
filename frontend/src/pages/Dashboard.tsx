@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -11,26 +12,8 @@ import {
   ResponsiveContainer,
 } from "recharts"
 import { AlertTriangle, TrendingUp, Clock, Activity } from "lucide-react"
-
-// Metric cards data
-const metrics = [
-  { label: "Total Units in Stock", value: "1,247", icon: Activity, color: "text-gray-900" },
-  { label: "Critical Stock", value: "3", icon: AlertTriangle, color: "text-red-600" },
-  { label: "Units Expiring in 7 Days", value: "28", icon: Clock, color: "text-amber-600" },
-  { label: "Units Used Today", value: "42", icon: TrendingUp, color: "text-gray-900" },
-]
-
-// Blood inventory data
-const bloodInventory = [
-  { group: "A+", units: 245, max: 300, status: "healthy" },
-  { group: "A-", units: 45, max: 100, status: "low" },
-  { group: "B+", units: 189, max: 250, status: "healthy" },
-  { group: "B-", units: 12, max: 80, status: "critical" },
-  { group: "O+", units: 320, max: 400, status: "healthy" },
-  { group: "O-", units: 8, max: 100, status: "critical" },
-  { group: "AB+", units: 156, max: 200, status: "healthy" },
-  { group: "AB-", units: 22, max: 60, status: "low" },
-]
+import * as api from "@/services/bloodRecordsApi"
+import { InventoryItem, TransfusionItem } from "@/components/BloodRecords/types"
 
 // Forecast data
 const forecastData = [
@@ -116,6 +99,86 @@ function getProgressWidth(units: number, max: number) {
 }
 
 export default function DashboardPage() {
+  const [inventory, setInventory] = useState<InventoryItem[]>([])
+  const [transfusions, setTransfusions] = useState<TransfusionItem[]>([])
+  const [dataLoading, setDataLoading] = useState(true)
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const [inv, trans] = await Promise.all([
+          api.fetchInventory(),
+          api.fetchTransfusions(),
+        ])
+        setInventory(inv)
+        setTransfusions(trans)
+      } finally {
+        setDataLoading(false)
+      }
+    }
+    load()
+  }, [])
+
+  // Metric computations
+  const totalUnits = inventory.reduce((sum, item) => sum + item.quantity, 0)
+
+  const criticalStock = inventory.filter(
+    (item) => item.status === "Low" || item.status === "Expired"
+  ).length
+
+  const unitsExpiringIn7Days = inventory.filter((item) => {
+    const expiry = new Date(item.expiryDate)
+    const today = new Date()
+    const in7Days = new Date()
+    in7Days.setDate(today.getDate() + 7)
+    return expiry >= today && expiry <= in7Days
+  }).length
+
+  const todayStr = new Date().toISOString().split("T")[0]
+  const unitsUsedToday = transfusions
+    .filter((item) => item.dateTime.startsWith(todayStr))
+    .reduce((sum, item) => sum + item.unitsUsed, 0)
+
+  // Blood inventory by group computation
+  const BLOOD_GROUP_CAPACITY: Record<string, number> = {
+    "A+": 300, "A-": 100, "B+": 250, "B-": 80,
+    "O+": 400, "O-": 100, "AB+": 200, "AB-": 60,
+  }
+
+  const bloodInventory = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"].map((group) => {
+    const units = inventory
+      .filter((item) => item.bloodGroup === group)
+      .reduce((sum, item) => sum + item.quantity, 0)
+    const max = BLOOD_GROUP_CAPACITY[group]
+    const pct = units / max
+    const status = pct === 0 ? "critical" : pct < 0.2 ? "critical" : pct < 0.4 ? "low" : "healthy"
+    return { group, units, max, status }
+  })
+
+  // Metrics array built from computed values
+  const metrics = [
+    { label: "Total Units in Stock", value: totalUnits.toLocaleString(), icon: Activity, color: "text-gray-900" },
+    { label: "Critical Stock", value: String(criticalStock), icon: AlertTriangle, color: "text-red-600" },
+    { label: "Units Expiring in 7 Days", value: String(unitsExpiringIn7Days), icon: Clock, color: "text-amber-600" },
+    { label: "Units Used Today", value: String(unitsUsedToday), icon: TrendingUp, color: "text-gray-900" },
+  ]
+
+  if (dataLoading) {
+    return (
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-2xl font-semibold text-gray-900">Dashboard</h1>
+          <p className="text-sm text-gray-500 mt-1">Blood bank inventory overview</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 animate-pulse">
+          {[...Array(4)].map((_, i) => (
+            <Card key={i}><CardContent className="p-6"><div className="h-6 bg-gray-200 rounded w-3/4 mb-2" /><div className="h-8 bg-gray-200 rounded w-1/2" /></CardContent></Card>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="space-y-6">
       {/* Page Header */}

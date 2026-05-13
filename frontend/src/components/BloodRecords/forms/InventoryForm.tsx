@@ -12,6 +12,7 @@ export default function InventoryForm({
   handleCollectionDateChange,
   onClose,
   onSave,
+  isLoading = false,
 }: InventoryFormProps) {
   return (
     <div className="space-y-4">
@@ -112,11 +113,20 @@ export default function InventoryForm({
 
       {/* Action Buttons */}
       <div className="flex gap-3 pt-4">
-        <Button variant="outline" className="flex-1" onClick={onClose}>
+        <Button 
+          variant="outline" 
+          className="flex-1" 
+          onClick={onClose}
+          disabled={isLoading}
+        >
           Cancel
         </Button>
-        <Button className="flex-1 bg-[#A32D2D] hover:bg-[#8a2626] text-white" onClick={onSave}>
-          Save
+        <Button 
+          className="flex-1 bg-[#A32D2D] hover:bg-[#8a2626] text-white" 
+          onClick={onSave}
+          disabled={isLoading}
+        >
+          {isLoading ? "Saving..." : "Save"}
         </Button>
       </div>
     </div>

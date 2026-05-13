@@ -1,3 +1,4 @@
+import React from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -6,27 +7,28 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { MoreHorizontal } from "lucide-react"
 
-import { BLOOD_GROUPS, WARDS, TRANSFUSIONS_DATA } from "./constants"
+import { BLOOD_GROUPS, WARDS } from "./constants"
 import { TransfusionsTabProps, TransfusionItem } from "./types"
 import Pagination from "@/components/Pagination"
 
-/**
- * TransfusionsTab Component
- *
- * Displays and manages blood transfusions with:
- * - Filters for ward, blood group, and date
- * - Data table with patient information and transfusion details
- * - Statistics cards showing daily transfusions, critical usage, etc.
- * - Action menu for edit/delete operations
- *
- * Props are passed from parent BloodRecordsPage component
- */
-export default function TransfusionsTab({ onAddClick }: TransfusionsTabProps) {
+
+export default function TransfusionsTab({ data, onAddClick }: TransfusionsTabProps) {
+    const [wardFilter, setWardFilter] = React.useState("all")
+    const [bloodGroupFilter, setBloodGroupFilter] = React.useState("all")
+    const [dateFilter, setDateFilter] = React.useState("")
+
+    const filteredData = data.filter((item) => {
+      if (wardFilter !== "all" && item.ward !== wardFilter) return false
+      if (bloodGroupFilter !== "all" && item.bloodGroup !== bloodGroupFilter) return false
+      if (dateFilter && !item.dateTime.startsWith(dateFilter)) return false
+      return true
+  })
+
   return (
     <>
       {/* Filters Section */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <Select>
+        <Select value={wardFilter} onValueChange={(value) => setWardFilter(value)}>
           <SelectTrigger className="w-45">
             <SelectValue placeholder="All Wards" />
           </SelectTrigger>
@@ -40,7 +42,7 @@ export default function TransfusionsTab({ onAddClick }: TransfusionsTabProps) {
           </SelectContent>
         </Select>
 
-        <Select>
+        <Select value={bloodGroupFilter} onValueChange={(value) => setBloodGroupFilter(value)}>
           <SelectTrigger className="w-45">
             <SelectValue placeholder="All Blood Groups" />
           </SelectTrigger>
@@ -54,7 +56,7 @@ export default function TransfusionsTab({ onAddClick }: TransfusionsTabProps) {
           </SelectContent>
         </Select>
 
-        <Input type="date" className="w-45" />
+        <Input type="date" className="w-45" value={dateFilter} onChange={(e) => setDateFilter(e.target.value)} />
       </div>
       <Button onClick={onAddClick} className="ml-auto">
         Record Transfusion
@@ -74,7 +76,7 @@ export default function TransfusionsTab({ onAddClick }: TransfusionsTabProps) {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {TRANSFUSIONS_DATA.map((item: TransfusionItem) => (
+            {filteredData.map((item: TransfusionItem) => (
               <TableRow key={item.id}>
                 <TableCell className="font-medium">{item.patientId}</TableCell>
                 <TableCell>{item.bloodGroup}</TableCell>

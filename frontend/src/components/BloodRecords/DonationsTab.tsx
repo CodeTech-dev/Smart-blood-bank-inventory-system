@@ -3,23 +3,12 @@ import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { MoreHorizontal, Filter } from "lucide-react"
-import { DONATIONS_DATA } from "./constants"
 import { DonationsTabProps, DonationItem } from "./types"
 import { getStatusBadge } from "./utils"
 import Pagination from "@/components/Pagination"
 
-/**
- * DonationsTab Component
- *
- * Displays and manages blood donations with:
- * - Filter button (placeholder for future filtering)
- * - Data table with donor information and screening status
- * - Statistics cards showing today's collections, pending screening, etc.
- * - Action menu for edit/delete operations
- *
- * Props are passed from parent BloodRecordsPage component
- */
 export default function DonationsTab({
+  data,
   onAddClick,
 }: DonationsTabProps) {
   return (
@@ -47,7 +36,7 @@ export default function DonationsTab({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {DONATIONS_DATA.map((item: DonationItem) => (
+            {data.map((item: DonationItem) => (
               <TableRow key={item.id}>
                 <TableCell className="font-medium">{item.donorId}</TableCell>
                 <TableCell>{item.bloodGroup}</TableCell>

@@ -5,18 +5,18 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { MoreHorizontal } from "lucide-react"
-import { BLOOD_GROUPS, INVENTORY_STATUSES, INVENTORY_DATA } from "./constants"
+import { BLOOD_GROUPS, INVENTORY_STATUSES } from "./constants"
 import { InventoryTabProps, InventoryItem } from "./types"
 import { getStatusBadge, filterInventoryData } from "./utils"
 import Pagination from "@/components/Pagination"
 
-export default function InventoryTab({ onAddClick }: InventoryTabProps) {
+export default function InventoryTab({ data, onAddClick }: InventoryTabProps) {
   // Local state for filters
   const [bloodGroupFilter, setBloodGroupFilter] = useFilters("all")
   const [statusFilter, setStatusFilter] = useFilters("all")
 
   // Filter the data based on selected filters
-  const filteredData = filterInventoryData(INVENTORY_DATA, bloodGroupFilter, statusFilter)
+  const filteredData = filterInventoryData(data, bloodGroupFilter, statusFilter)
 
   return (
     <>

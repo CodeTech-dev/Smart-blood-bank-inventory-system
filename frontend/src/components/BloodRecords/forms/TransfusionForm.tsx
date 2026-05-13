@@ -6,24 +6,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { BLOOD_GROUPS, WARDS } from "../constants"
 import { TransfusionFormProps } from "../types"
 
-/**
- * TransfusionForm Component
- *
- * Collects data for adding/editing blood transfusions.
- * Features:
- * - Patient ID input
- * - Blood group selection
- * - Units used input
- * - Date & time picker
- * - Ward selection
- * - Doctor name input
- * - Required field validation indicators
- */
+
 export default function TransfusionForm({
   formData,
   setFormData,
   onClose,
   onSave,
+  isLoading = false,
 }: TransfusionFormProps) {
   return (
     <div className="space-y-4">
@@ -105,7 +94,7 @@ export default function TransfusionForm({
       {/* Doctor Name Field */}
       <div>
         <Label>
-          Doctor's Name <span className="text-red-500">*</span>
+          Doctor's Name <span className="text-red-500"></span>
         </Label>
         <Input
           placeholder="Enter doctor's name"
@@ -116,11 +105,20 @@ export default function TransfusionForm({
 
       {/* Action Buttons */}
       <div className="flex gap-3 pt-4">
-        <Button variant="outline" className="flex-1" onClick={onClose}>
+        <Button 
+          variant="outline" 
+          className="flex-1" 
+          onClick={onClose}
+          disabled={isLoading}
+        >
           Cancel
         </Button>
-        <Button className="flex-1 bg-[#A32D2D] hover:bg-[#8a2626] text-white" onClick={onSave}>
-          Save
+        <Button 
+          className="flex-1 bg-[#A32D2D] hover:bg-[#8a2626] text-white" 
+          onClick={onSave}
+          disabled={isLoading}
+        >
+          {isLoading ? "Saving..." : "Save"}
         </Button>
       </div>
     </div>

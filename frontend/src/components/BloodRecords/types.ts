@@ -58,15 +58,19 @@ export interface TransfusionItem {
 }
 
 // Props for each tab component
+// Props for each tab component
 export interface InventoryTabProps {
+  data: InventoryItem[]
   onAddClick: () => void
 }
 
 export interface DonationsTabProps {
+  data: DonationItem[]
   onAddClick: () => void
 }
 
 export interface TransfusionsTabProps {
+  data: TransfusionItem[]
   onAddClick: () => void
 }
 
@@ -77,6 +81,7 @@ export interface InventoryFormProps {
   handleCollectionDateChange: (date: string) => void
   onClose: () => void
   onSave: () => void
+  isLoading?: boolean
 }
 
 export interface DonationFormProps {
@@ -84,6 +89,7 @@ export interface DonationFormProps {
   setFormData: React.Dispatch<React.SetStateAction<FormData>>
   onClose: () => void
   onSave: () => void
+  isLoading?: boolean
 }
 
 export interface TransfusionFormProps {
@@ -91,4 +97,5 @@ export interface TransfusionFormProps {
   setFormData: React.Dispatch<React.SetStateAction<FormData>>
   onClose: () => void
   onSave: () => void
+  isLoading?: boolean
 }
