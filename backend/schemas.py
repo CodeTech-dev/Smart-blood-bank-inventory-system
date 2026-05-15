@@ -1,6 +1,29 @@
 from pydantic import BaseModel
 from typing import Optional
 
+# User schemas
+class UserCreate(BaseModel):
+    username: str
+    email: str
+    password: str
+
+class UserOut(BaseModel):
+    id: int
+    username: str
+    email: str
+    is_active: int
+    class Config:
+        from_attributes = True
+
+# Token schemas
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+class TokenData(BaseModel):
+    username: Optional[str] = None
+
+
 # Inventory
 class InventoryCreate(BaseModel):
     bloodGroup: str

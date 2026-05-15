@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from database import engine, Base
-from routers import inventory
+from routers import inventory, donations, transfusions, auth
 
 # Create all database tables on startup
 Base.metadata.create_all(bind=engine)
@@ -17,9 +17,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth.router, prefix="/auth", tags=["Auth"])
 app.include_router(inventory.router, prefix="/inventory", tags=["Inventory"])
-# app.include_router(donations.router, prefix="/donations", tags=["Donations"])
-# app.include_router(transfusions.router, prefix="/transfusions", tags=["Transfusions"])
+app.include_router(donations.router, prefix="/donations", tags=["Donations"])
+app.include_router(transfusions.router, prefix="/transfusions", tags=["Transfusions"])
 
 @app.get("/")
 def root():
