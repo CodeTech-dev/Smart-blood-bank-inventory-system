@@ -1,9 +1,3 @@
-/**
- * Mock API Service for Blood Records
- * This simulates a backend API for testing in the browser.
- * Will be replaced with real HTTP calls when backend is ready.
- */
-
 import { InventoryItem, DonationItem, TransfusionItem } from "@/components/BloodRecords/types"
 
 // Simulated delay for realistic behavior

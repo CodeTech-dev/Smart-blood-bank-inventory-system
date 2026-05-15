@@ -1,0 +1,26 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from database import engine, Base
+from routers import inventory
+
+# Create all database tables on startup
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(title="Blood Bank API")
+
+# This allows your React frontend to talk to FastAPI
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # tighten this later with your real frontend URL
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(inventory.router, prefix="/inventory", tags=["Inventory"])
+# app.include_router(donations.router, prefix="/donations", tags=["Donations"])
+# app.include_router(transfusions.router, prefix="/transfusions", tags=["Transfusions"])
+
+@app.get("/")
+def root():
+    return {"status": "Blood Bank API is running"}
