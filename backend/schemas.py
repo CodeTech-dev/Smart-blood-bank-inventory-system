@@ -64,3 +64,17 @@ class TransfusionOut(TransfusionCreate):
     id: int
     class Config:
         from_attributes = True
+
+class SettingsSchema(BaseModel):
+    a_pos: int = 50
+    a_neg: int = 25
+    b_pos: int = 40
+    b_neg: int = 20
+    o_pos: int = 60
+    o_neg: int = 30
+    ab_pos: int = 35
+    ab_neg: int = 15
+
+class SettingsOut(SettingsSchema):
+    class Config:
+        from_attributes = True

@@ -37,3 +37,16 @@ class Transfusion(Base):
     dateTime = Column(String)
     ward = Column(String)
     doctor = Column(String, nullable=True)
+
+class Settings(Base):
+    __tablename__ = "settings"
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, unique=True, index=True)
+    a_pos = Column(Integer, default=50)
+    a_neg = Column(Integer, default=25)
+    b_pos = Column(Integer, default=40)
+    b_neg = Column(Integer, default=20)
+    o_pos = Column(Integer, default=60)
+    o_neg = Column(Integer, default=30)
+    ab_pos = Column(Integer, default=35)
+    ab_neg = Column(Integer, default=15)
