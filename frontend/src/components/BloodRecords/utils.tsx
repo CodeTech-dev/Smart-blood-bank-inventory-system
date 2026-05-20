@@ -1,15 +1,5 @@
 import { Badge } from "@/components/ui/badge"
 
-/**
- * Returns a styled Badge component based on status type.
- * Used for displaying status across different tabs:
- * - Inventory: Available, Low, Expired
- * - Donations: Cleared, Pending, Rejected
- * - Transfusions: Any status
- *
- * @param status - The status string to display
- * @returns A Badge component with appropriate styling
- */
 export function getStatusBadge(status: string) {
   switch (status) {
     case "Available":
@@ -29,13 +19,7 @@ export function getStatusBadge(status: string) {
   }
 }
 
-/**
- * Calculates expiry date based on collection date (adds 35 days)
- * Used when user selects collection date to auto-populate expiry date
- *
- * @param collectionDateString - Date string in YYYY-MM-DD format
- * @returns Expiry date string in YYYY-MM-DD format
- */
+
 export function calculateExpiryDate(collectionDateString: string): string {
   const collectionDate = new Date(collectionDateString)
   const expiryDate = new Date(collectionDate)
@@ -43,14 +27,7 @@ export function calculateExpiryDate(collectionDateString: string): string {
   return expiryDate.toISOString().split("T")[0]
 }
 
-/**
- * Filters inventory data based on blood group and status
- *
- * @param data - Array of inventory items
- * @param bloodGroup - Blood group filter ("all" to show all)
- * @param status - Status filter ("all" to show all)
- * @returns Filtered array of inventory items
- */
+
 export function filterInventoryData(
   data: any[],
   bloodGroup: string,

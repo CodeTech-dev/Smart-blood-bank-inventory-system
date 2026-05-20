@@ -6,18 +6,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { BLOOD_GROUPS, SCREENING_STATUSES } from "../constants"
 import { DonationFormProps } from "../types"
 
-/**
- * DonationForm Component
- *
- * Collects data for adding/editing blood donations.
- * Features:
- * - Donor ID input
- * - Blood group selection
- * - Volume input
- * - Donation date picker
- * - Screening status selection
- * - Required field validation indicators
- */
 export default function DonationForm({
   formData,
   setFormData,

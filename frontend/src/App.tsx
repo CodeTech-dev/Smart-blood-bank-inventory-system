@@ -49,7 +49,6 @@ export default function App() {
       <Route path="/settings" element={<ProtectedRoute><MainLayout><SettingsPage /></MainLayout></ProtectedRoute>} />
       <Route path="/help" element={<ProtectedRoute><MainLayout><HelpPage /></MainLayout></ProtectedRoute>} />
       <Route path="/logout" element={<ProtectedRoute><MainLayout><LogoutPage /></MainLayout></ProtectedRoute>} />
-
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

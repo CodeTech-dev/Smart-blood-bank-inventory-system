@@ -1,9 +1,10 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Switch } from "@/components/ui/switch"
+// import { Switch } from "@/components/ui/switch"
+import { apiFetch } from "@/services/apiClient"
 
 const bloodGroups = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"]
 
@@ -19,11 +20,26 @@ const defaultThresholds: Record<string, number> = {
 }
 
 export default function SettingsPage() {
-  const [thresholds, setThresholds] = useState(defaultThresholds)
-  const [facilityName, setFacilityName] = useState("Central Blood Bank")
-  const [storageTemp, setStorageTemp] = useState("4.2")
-  const [emailNotifications, setEmailNotifications] = useState(true)
+  const toBackend = (t: Record<string, number>) => ({
+    a_pos: t["A+"] ?? 50, a_neg: t["A-"] ?? 25,
+    b_pos: t["B+"] ?? 40, b_neg: t["B-"] ?? 20,
+    o_pos: t["O+"] ?? 60, o_neg: t["O-"] ?? 30,
+    ab_pos: t["AB+"] ?? 35, ab_neg: t["AB-"] ?? 15,
+  })
+
+  const fromBackend = (d: Record<string, number>): Record<string, number> => ({
+    "A+": d.a_pos, "A-": d.a_neg,
+    "B+": d.b_pos, "B-": d.b_neg,
+    "O+": d.o_pos, "O-": d.o_neg,
+    "AB+": d.ab_pos, "AB-": d.ab_neg,
+  })
+
+  const [thresholds, setThresholds] = useState<Record<string, number>>(defaultThresholds)
+  // const [facilityName, setFacilityName] = useState("Central Blood Bank")
+  // const [storageTemp, setStorageTemp] = useState("4.2")
+  // const [emailNotifications, setEmailNotifications] = useState(true)
   const [isSaving, setIsSaving] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
 
   const handleThresholdChange = (bloodGroup: string, value: string) => {
     setThresholds({
@@ -32,13 +48,42 @@ export default function SettingsPage() {
     })
   }
 
-  const handleSave = () => {
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const res = await apiFetch("/settings/")
+        const data = await res.json()
+        setThresholds(fromBackend(data))
+      } catch {
+        // keep defaults if fetch fails
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    load()
+  }, [])
+
+  const handleSave = async () => {
     setIsSaving(true)
-    // Simulate save
-    setTimeout(() => {
-      setIsSaving(false)
+    try {
+      await apiFetch("/settings/", {
+        method: "PUT",
+        body: JSON.stringify(toBackend(thresholds)),
+      })
       alert("Settings saved successfully!")
-    }, 500)
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Failed to save settings.")
+    } finally {
+      setIsSaving(false)
+    }
+  }
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center py-20">
+        <p className="text-sm text-gray-500">Loading settings...</p>
+      </div>
+    )
   }
 
   return (
@@ -83,7 +128,7 @@ export default function SettingsPage() {
       </Card>
 
       {/* System Settings */}
-      <Card>
+      {/* <Card>
         <CardHeader>
           <CardTitle className="text-lg font-medium">System</CardTitle>
           <CardDescription>
@@ -128,7 +173,7 @@ export default function SettingsPage() {
             />
           </div>
         </CardContent>
-      </Card>
+      </Card> */}
 
       {/* Save Button */}
       <div className="flex justify-end">

@@ -1,5 +1,5 @@
 import React from "react"
-import { Card, CardContent } from "@/components/ui/card"
+import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -12,7 +12,7 @@ import { TransfusionsTabProps, TransfusionItem } from "./types"
 import Pagination from "@/components/Pagination"
 
 
-export default function TransfusionsTab({ data, onAddClick }: TransfusionsTabProps) {
+export default function TransfusionsTab({ data, onAddClick, onEdit, onDelete }: TransfusionsTabProps) {
     const [wardFilter, setWardFilter] = React.useState("all")
     const [bloodGroupFilter, setBloodGroupFilter] = React.useState("all")
     const [dateFilter, setDateFilter] = React.useState("")
@@ -96,9 +96,9 @@ export default function TransfusionsTab({ data, onAddClick }: TransfusionsTabPro
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem>Edit</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => onEdit(item)}>Edit</DropdownMenuItem>
                       <DropdownMenuItem>View Details</DropdownMenuItem>
-                      <DropdownMenuItem className="text-red-600">Delete</DropdownMenuItem>
+                      <DropdownMenuItem className="text-red-600" onClick={() => onDelete(item.id)}>Delete</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>
@@ -108,34 +108,6 @@ export default function TransfusionsTab({ data, onAddClick }: TransfusionsTabPro
         </Table>
         <Pagination currentPage={1} totalPages={2} />
       </Card>
-
-      {/* Statistics Cards */}
-      <div className="grid grid-cols-4 gap-4">
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-sm text-gray-500">Daily Transfusions</p>
-            <p className="text-2xl font-semibold text-gray-900">18</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-sm text-gray-500">Critical Stock Usage</p>
-            <p className="text-2xl font-semibold text-red-600">4 units</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-sm text-gray-500">Top Requesting Ward</p>
-            <p className="text-2xl font-semibold text-gray-900">Emergency</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-sm text-gray-500">Completion Rate</p>
-            <p className="text-2xl font-semibold text-green-600">98.5%</p>
-          </CardContent>
-        </Card>
-      </div>
     </>
   )
 }

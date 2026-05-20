@@ -1,5 +1,5 @@
 import React from "react"
-import { Card, CardContent } from "@/components/ui/card"
+import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -10,7 +10,7 @@ import { InventoryTabProps, InventoryItem } from "./types"
 import { getStatusBadge, filterInventoryData } from "./utils"
 import Pagination from "@/components/Pagination"
 
-export default function InventoryTab({ data, onAddClick }: InventoryTabProps) {
+export default function InventoryTab({ data, onAddClick, onEdit, onDelete }: InventoryTabProps) {
   // Local state for filters
   const [bloodGroupFilter, setBloodGroupFilter] = useFilters("all")
   const [statusFilter, setStatusFilter] = useFilters("all")
@@ -88,9 +88,9 @@ export default function InventoryTab({ data, onAddClick }: InventoryTabProps) {
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem>Edit</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => onEdit(item)}>Edit</DropdownMenuItem>
                       <DropdownMenuItem>View Details</DropdownMenuItem>
-                      <DropdownMenuItem className="text-red-600">Delete</DropdownMenuItem>
+                      <DropdownMenuItem className="text-red-600" onClick={() => onDelete(item.id)}>Delete</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>
@@ -100,28 +100,6 @@ export default function InventoryTab({ data, onAddClick }: InventoryTabProps) {
         </Table>
         <Pagination currentPage={1} totalPages={3} />
       </Card>
-
-      {/* Statistics Cards */}
-      <div className="grid grid-cols-3 gap-4">
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-sm text-gray-500">Total Stock</p>
-            <p className="text-2xl font-semibold text-gray-900">1,247 units</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-sm text-gray-500">Critical Shortage</p>
-            <p className="text-2xl font-semibold text-red-600">3 types</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-sm text-gray-500">Storage Temp</p>
-            <p className="text-2xl font-semibold text-gray-900">4.2°C</p>
-          </CardContent>
-        </Card>
-      </div>
     </>
   )
 }

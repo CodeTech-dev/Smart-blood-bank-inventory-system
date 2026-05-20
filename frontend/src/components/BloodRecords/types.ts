@@ -58,20 +58,25 @@ export interface TransfusionItem {
 }
 
 // Props for each tab component
-// Props for each tab component
 export interface InventoryTabProps {
   data: InventoryItem[]
   onAddClick: () => void
+  onEdit: (item: InventoryItem) => void
+  onDelete: (id: number) => void
 }
 
 export interface DonationsTabProps {
   data: DonationItem[]
   onAddClick: () => void
+  onEdit: (item: DonationItem) => void
+  onDelete: (id: number) => void
 }
 
 export interface TransfusionsTabProps {
   data: TransfusionItem[]
   onAddClick: () => void
+  onEdit: (item: TransfusionItem) => void
+  onDelete: (id: number) => void
 }
 
 // Props for form components
@@ -98,4 +103,9 @@ export interface TransfusionFormProps {
   onClose: () => void
   onSave: () => void
   isLoading?: boolean
+}
+
+export interface DeleteTarget {
+  id: number
+  tab: Tab
 }

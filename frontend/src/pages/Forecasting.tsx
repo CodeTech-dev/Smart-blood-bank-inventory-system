@@ -232,7 +232,7 @@ export default function ForecastingPage() {
       {/* Urgent Stock Warning */}
       {criticalGaps.length > 0 && (
         <div className="p-4 bg-red-50 border border-red-200 rounded-lg flex items-start gap-3">
-          <AlertTriangle className="h-5 w-5 text-red-600 mt-0.5 flex-shrink-0" />
+          <AlertTriangle className="h-5 w-5 text-red-600 mt-0.5 shrink-0" />
           <div>
             <p className="font-medium text-red-800">Urgent Stock Warning</p>
             <p className="text-sm text-red-700 mt-1">

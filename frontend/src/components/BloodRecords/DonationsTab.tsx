@@ -1,4 +1,4 @@
-import { Card, CardContent } from "@/components/ui/card"
+import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
@@ -10,6 +10,8 @@ import Pagination from "@/components/Pagination"
 export default function DonationsTab({
   data,
   onAddClick,
+  onEdit,
+  onDelete,
 }: DonationsTabProps) {
   return (
     <>
@@ -51,9 +53,9 @@ export default function DonationsTab({
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem>Edit</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => onEdit(item)}>Edit</DropdownMenuItem>
                       <DropdownMenuItem>View Details</DropdownMenuItem>
-                      <DropdownMenuItem className="text-red-600">Delete</DropdownMenuItem>
+                      <DropdownMenuItem className="text-red-600" onClick={() => onDelete(item.id)}>Delete</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>
@@ -63,34 +65,6 @@ export default function DonationsTab({
         </Table>
         <Pagination currentPage={1} totalPages={2} />
       </Card>
-
-      {/* Statistics Cards */}
-      <div className="grid grid-cols-4 gap-4">
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-sm text-gray-500">Today's Collections</p>
-            <p className="text-2xl font-semibold text-gray-900">12</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-sm text-gray-500">Pending Screening</p>
-            <p className="text-2xl font-semibold text-amber-600">5</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-sm text-gray-500">Rejected (MTD)</p>
-            <p className="text-2xl font-semibold text-red-600">3</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-sm text-gray-500">Average Volume</p>
-            <p className="text-2xl font-semibold text-gray-900">447 ml</p>
-          </CardContent>
-        </Card>
-      </div>
     </>
   )
 }
