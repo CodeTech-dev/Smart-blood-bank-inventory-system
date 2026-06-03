@@ -22,11 +22,19 @@ interface DonationItem {
 interface TransfusionItem {
   id: number
   patientId: string
+  patientName: string
+  patientAge: string
+  patientGender: string
   bloodGroup: string
+  unitsRequested: number
   unitsUsed: number
   dateTime: string
   ward: string
   doctor: string
+  clinicalIndication: string
+  urgencyLevel: string
+  status: string
+  loggedBy: string
 }
 
 // ── Inventory ──────────────────────────────────────────────────

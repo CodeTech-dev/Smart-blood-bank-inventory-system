@@ -23,10 +23,18 @@ const initialFormData: FormData = {
   donationDate: "",
   screeningStatus: "",
   patientId: "",
+  patientName: "",
+  patientAge: "",
+  patientGender: "",
+  unitsRequested: "",
   unitsUsed: "",
   dateTime: "",
   ward: "",
   doctor: "",
+  clinicalIndication: "",
+  urgencyLevel: "",
+  transfusionStatus: "",
+  loggedBy: "",
 }
 
 export function useBloodRecords() {
@@ -92,7 +100,9 @@ export function useBloodRecords() {
       ...item,
       quantity: String((item as InventoryItem).quantity ?? ""),
       volume: String((item as DonationItem).volume ?? ""),
+      unitsRequested: String((item as TransfusionItem).unitsRequested ?? ""),
       unitsUsed: String((item as TransfusionItem).unitsUsed ?? ""),
+      transfusionStatus: (item as TransfusionItem).status ?? "",
     })
     setIsModalOpen(true)
   }
@@ -138,18 +148,26 @@ export function useBloodRecords() {
         setDonationsData((prev) => [...prev, created])
         toast({ title: "Success", description: "Donation recorded successfully" })
       } else if (activeTab === "transfusions") {
-        if (!formData.patientId || !formData.bloodGroup || !formData.unitsUsed || !formData.dateTime || !formData.ward) {
+        if (!formData.patientId || !formData.patientName || !formData.patientAge || !formData.patientGender || !formData.bloodGroup || !formData.unitsRequested || !formData.dateTime || !formData.ward || !formData.clinicalIndication || !formData.urgencyLevel || !formData.transfusionStatus) {
           toast({ title: "Validation Error", description: "Please fill in all required fields", variant: "destructive" })
           return
         }
 
         const created = await api.createTransfusion({
           patientId: formData.patientId,
+          patientName: formData.patientName,
+          patientAge: formData.patientAge,
+          patientGender: formData.patientGender,
           bloodGroup: formData.bloodGroup,
-          unitsUsed: parseInt(formData.unitsUsed),
+          unitsRequested: parseInt(formData.unitsRequested),
+          unitsUsed: parseInt(formData.unitsUsed) || 0,
           dateTime: formData.dateTime,
           ward: formData.ward,
           doctor: formData.doctor || "",
+          clinicalIndication: formData.clinicalIndication,
+          urgencyLevel: formData.urgencyLevel,
+          status: formData.transfusionStatus,
+          loggedBy: formData.loggedBy,
         })
 
         setTransfusionsData((prev) => [...prev, created])
@@ -195,11 +213,19 @@ export function useBloodRecords() {
       } else if (activeTab === "transfusions") {
         const updated = await api.updateTransfusion(editingItem.id, {
           patientId: formData.patientId,
+          patientName: formData.patientName,
+          patientAge: formData.patientAge,
+          patientGender: formData.patientGender,
           bloodGroup: formData.bloodGroup,
-          unitsUsed: parseInt(formData.unitsUsed),
+          unitsRequested: parseInt(formData.unitsRequested),
+          unitsUsed: parseInt(formData.unitsUsed) || 0,
           dateTime: formData.dateTime,
           ward: formData.ward,
-          doctor: formData.doctor || undefined,
+          doctor: formData.doctor || "",
+          clinicalIndication: formData.clinicalIndication,
+          urgencyLevel: formData.urgencyLevel,
+          status: formData.transfusionStatus,
+          loggedBy: formData.loggedBy,
         })
 
         setTransfusionsData((prev) => prev.map((i) => (i.id === updated.id ? updated : i)))

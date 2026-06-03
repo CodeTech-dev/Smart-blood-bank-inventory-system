@@ -18,7 +18,8 @@ function getStatusColor(status: string) {
     case "healthy": return "bg-green-500"
     case "low": return "bg-amber-500"
     case "critical": return "bg-red-500"
-    default: return "bg-gray-400"
+    case "unconfigured": return "bg-gray-300"
+    default: return "bg-gray-300"
   }
 }
 
@@ -102,12 +103,16 @@ export default function DashboardPage() {
                 <div key={item.group} className="p-3 border border-gray-100 rounded-lg">
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-semibold text-gray-900">{item.group}</span>
-                    <span className="text-sm text-gray-500">{item.units} units</span>
+                    {item.status === "unconfigured" ? (
+                      <span className="text-xs text-gray-400 italic">not configured</span>
+                    ) : (
+                      <span className="text-sm text-gray-500">{item.units} units</span>
+                    )}
                   </div>
                   <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
                     <div
                       className={`h-full ${getStatusColor(item.status)} rounded-full`}
-                      style={{ width: `${Math.min((item.units / item.max) * 100, 100)}%` }}
+                      style={{ width: item.status === "unconfigured" ? "0%" : `${Math.min((item.units / item.max) * 100, 100)}%` }}
                     />
                   </div>
                 </div>

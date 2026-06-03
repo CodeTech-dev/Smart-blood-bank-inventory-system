@@ -23,6 +23,14 @@ export interface FormData {
   dateTime: string
   ward: string
   doctor: string
+  patientName: string
+  patientAge: string
+  patientGender: string
+  unitsRequested: string
+  clinicalIndication: string
+  urgencyLevel: string
+  transfusionStatus: string
+  loggedBy: string
 }
 
 // Inventory item interface
@@ -50,11 +58,19 @@ export interface DonationItem {
 export interface TransfusionItem {
   id: number
   patientId: string
+  patientName: string
+  patientAge: string
+  patientGender: string
   bloodGroup: string
+  unitsRequested: number
   unitsUsed: number
   dateTime: string
   ward: string
-  doctor: string
+  doctor?: string
+  clinicalIndication: string
+  urgencyLevel: string
+  status: string
+  loggedBy: string
 }
 
 // Props for each tab component

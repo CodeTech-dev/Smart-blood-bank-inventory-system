@@ -6,8 +6,8 @@ import { InventoryItem, TransfusionItem } from "@/components/BloodRecords/types"
 const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"]
 
 const DEFAULT_THRESHOLDS: Record<string, number> = {
-  "A+": 50, "A-": 25, "B+": 40, "B-": 20,
-  "O+": 60, "O-": 30, "AB+": 35, "AB-": 15,
+  "A+": 0, "A-": 0, "B+": 0, "B-": 0,
+  "O+": 0, "O-": 0, "AB+": 0, "AB-": 0,
 }
 
 export function useDashboardData() {
@@ -44,7 +44,13 @@ export function useDashboardData() {
     const units = inventory
       .filter((item) => item.bloodGroup === group)
       .reduce((sum, item) => sum + item.quantity, 0)
-    const threshold = thresholds[group] ?? 20
+    const threshold = thresholds[group] ?? 0
+
+    // If threshold is 0 the group is unconfigured — show as neutral
+    if (threshold === 0) {
+      return { group, units, max: 100, status: "unconfigured" }
+    }
+
     const criticalThreshold = Math.floor(threshold * 0.5)
     const status =
       units === 0 ? "critical"
@@ -55,7 +61,9 @@ export function useDashboardData() {
   })
 
   const totalUnits = inventory.reduce((sum, item) => sum + item.quantity, 0)
-  const criticalStock = bloodInventory.filter((i) => i.status === "critical" || i.status === "low").length
+  const criticalStock = bloodInventory.filter(
+    (i) => i.status === "critical" || i.status === "low"
+  ).length
   const unitsExpiringIn7Days = inventory.filter((item) => {
     const expiry = new Date(item.expiryDate)
     const today = new Date()
@@ -78,20 +86,24 @@ export function useDashboardData() {
   }
 
   const alerts = [
-    ...bloodInventory.filter((i) => i.status === "critical").map((i) => ({
-      id: `critical-${i.group}`,
-      title: `Critical: ${i.group} Stock Low`,
-      description: i.units === 0
-        ? `${i.group} is completely out of stock. Emergency action required.`
-        : `Only ${i.units} units remaining — below critical threshold of ${Math.floor((thresholds[i.group] ?? 20) * 0.5)} units.`,
-      severity: "critical" as const,
-    })),
-    ...bloodInventory.filter((i) => i.status === "low").map((i) => ({
-      id: `low-${i.group}`,
-      title: `Warning: ${i.group} Below Threshold`,
-      description: `${i.units} units remaining — below minimum threshold of ${thresholds[i.group] ?? 20} units.`,
-      severity: "warning" as const,
-    })),
+    ...bloodInventory
+      .filter((i) => i.status === "critical")
+      .map((i) => ({
+        id: `critical-${i.group}`,
+        title: `Critical: ${i.group} Stock Low`,
+        description: i.units === 0
+          ? `${i.group} is completely out of stock. Emergency action required.`
+          : `Only ${i.units} units remaining — below critical threshold of ${Math.floor((thresholds[i.group] ?? 0) * 0.5)} units.`,
+        severity: "critical" as const,
+      })),
+    ...bloodInventory
+      .filter((i) => i.status === "low")
+      .map((i) => ({
+        id: `low-${i.group}`,
+        title: `Warning: ${i.group} Below Threshold`,
+        description: `${i.units} units remaining — below minimum threshold of ${thresholds[i.group] ?? 0} units.`,
+        severity: "warning" as const,
+      })),
     ...inventory.filter(isExpiringSoon).map((item) => ({
       id: `expiring-${item.id}`,
       title: `Expiring Soon: ${item.bloodGroup} — ${item.component}`,
@@ -101,20 +113,24 @@ export function useDashboardData() {
   ]
 
   const suggestions = [
-    ...bloodInventory.filter((i) => i.status === "critical").map((i) => ({
-      id: `urgent-${i.group}`,
-      tag: "Urgent",
-      tagColor: "bg-red-100 text-red-700",
-      description: i.units === 0
-        ? `${i.group} is out of stock. Contact regional centre for emergency transfer.`
-        : `Schedule an emergency blood drive for ${i.group} donors within 48 hours.`,
-    })),
-    ...bloodInventory.filter((i) => i.status === "low").map((i) => ({
-      id: `restock-${i.group}`,
-      tag: "Restock",
-      tagColor: "bg-blue-100 text-blue-700",
-      description: `${i.group} is below the ${thresholds[i.group] ?? 20} unit threshold. Plan a collection drive this week.`,
-    })),
+    ...bloodInventory
+      .filter((i) => i.status === "critical")
+      .map((i) => ({
+        id: `urgent-${i.group}`,
+        tag: "Urgent",
+        tagColor: "bg-red-100 text-red-700",
+        description: i.units === 0
+          ? `${i.group} is out of stock. Contact regional centre for emergency transfer.`
+          : `Schedule an emergency blood drive for ${i.group} donors within 48 hours.`,
+      })),
+    ...bloodInventory
+      .filter((i) => i.status === "low")
+      .map((i) => ({
+        id: `restock-${i.group}`,
+        tag: "Restock",
+        tagColor: "bg-blue-100 text-blue-700",
+        description: `${i.group} is below the ${thresholds[i.group] ?? 0} unit threshold. Plan a collection drive this week.`,
+      })),
     ...inventory.filter(isExpiringSoon).slice(0, 2).map((item) => ({
       id: `prioritise-${item.id}`,
       tag: "Prioritise",

@@ -54,11 +54,19 @@ class DonationOut(DonationCreate):
 # Transfusion
 class TransfusionCreate(BaseModel):
     patientId: str
+    patientName: str
+    patientAge: str
+    patientGender: str
     bloodGroup: str
-    unitsUsed: int
+    unitsRequested: int = 0
+    unitsUsed: int = 0
     dateTime: str
     ward: str
     doctor: Optional[str] = None
+    clinicalIndication: str
+    urgencyLevel: str
+    status: str = "Pending"
+    loggedBy: Optional[str] = None
 
 class TransfusionOut(TransfusionCreate):
     id: int
@@ -66,14 +74,14 @@ class TransfusionOut(TransfusionCreate):
         from_attributes = True
 
 class SettingsSchema(BaseModel):
-    a_pos: int = 50
-    a_neg: int = 25
-    b_pos: int = 40
-    b_neg: int = 20
-    o_pos: int = 60
-    o_neg: int = 30
-    ab_pos: int = 35
-    ab_neg: int = 15
+    a_pos: int = 0
+    a_neg: int = 0
+    b_pos: int = 0
+    b_neg: int = 0
+    o_pos: int = 0
+    o_neg: int = 0
+    ab_pos: int = 0
+    ab_neg: int = 0
 
 class SettingsOut(SettingsSchema):
     class Config:

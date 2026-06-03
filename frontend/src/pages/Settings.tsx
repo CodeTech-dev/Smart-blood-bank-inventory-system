@@ -9,22 +9,22 @@ import { apiFetch } from "@/services/apiClient"
 const bloodGroups = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"]
 
 const defaultThresholds: Record<string, number> = {
-  "A+": 50,
-  "A-": 25,
-  "B+": 40,
-  "B-": 20,
-  "O+": 60,
-  "O-": 30,
-  "AB+": 35,
-  "AB-": 15,
+  "A+": 0,
+  "A-": 0,
+  "B+": 0,
+  "B-": 0,
+  "O+": 0,
+  "O-": 0,
+  "AB+": 0,
+  "AB-": 0,
 }
 
 export default function SettingsPage() {
   const toBackend = (t: Record<string, number>) => ({
-    a_pos: t["A+"] ?? 50, a_neg: t["A-"] ?? 25,
-    b_pos: t["B+"] ?? 40, b_neg: t["B-"] ?? 20,
-    o_pos: t["O+"] ?? 60, o_neg: t["O-"] ?? 30,
-    ab_pos: t["AB+"] ?? 35, ab_neg: t["AB-"] ?? 15,
+    a_pos: t["A+"] ?? 0, a_neg: t["A-"] ?? 0,
+    b_pos: t["B+"] ?? 0, b_neg: t["B-"] ?? 0,
+    o_pos: t["O+"] ?? 0, o_neg: t["O-"] ?? 0,
+    ab_pos: t["AB+"] ?? 0, ab_neg: t["AB-"] ?? 0,
   })
 
   const fromBackend = (d: Record<string, number>): Record<string, number> => ({
