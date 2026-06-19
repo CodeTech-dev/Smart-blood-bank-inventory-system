@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
-import { BLOOD_GROUPS, BLOOD_COMPONENTS, INVENTORY_STATUSES } from "../constants"
+import { BLOOD_GROUPS, BLOOD_COMPONENTS } from "../constants"
 import { InventoryFormProps } from "../types"
 
 export default function InventoryForm({
@@ -92,23 +92,11 @@ export default function InventoryForm({
         <p className="text-xs text-gray-500 mt-1">Auto-calculated (35 days from collection date)</p>
       </div>
 
-      {/* Status Field */}
-      <div>
-        <Label>
-          Status <span className="text-red-500">*</span>
-        </Label>
-        <Select value={formData.status} onValueChange={(v) => setFormData({ ...formData, status: v })}>
-          <SelectTrigger>
-            <SelectValue placeholder="Select status" />
-          </SelectTrigger>
-          <SelectContent>
-            {INVENTORY_STATUSES.map((status) => (
-              <SelectItem key={status} value={status}>
-                {status}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <div className="p-3 bg-gray-50 rounded-md border border-gray-200">
+        <p className="text-xs text-gray-500">
+          ⓘ Status is automatically calculated based on quantity, 
+          expiry date, and your configured thresholds in Settings.
+        </p>
       </div>
 
       {/* Action Buttons */}

@@ -7,7 +7,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { MoreHorizontal } from "lucide-react"
 import { BLOOD_GROUPS, INVENTORY_STATUSES } from "./constants"
 import { InventoryTabProps, InventoryItem } from "./types"
-import { getStatusBadge, filterInventoryData } from "./utils"
+import { getStatusBadge, filterInventoryData, formatDate } from "./utils"
 import Pagination from "@/components/Pagination"
 
 export default function InventoryTab({ data, onAddClick, onEdit, onDelete }: InventoryTabProps) {
@@ -77,8 +77,8 @@ export default function InventoryTab({ data, onAddClick, onEdit, onDelete }: Inv
                 <TableCell className="font-medium">{item.bloodGroup}</TableCell>
                 <TableCell>{item.component}</TableCell>
                 <TableCell>{item.quantity}</TableCell>
-                <TableCell>{item.collectionDate}</TableCell>
-                <TableCell>{item.expiryDate}</TableCell>
+                <TableCell>{formatDate(item.collectionDate)}</TableCell>
+                <TableCell>{formatDate(item.expiryDate)}</TableCell>
                 <TableCell>{getStatusBadge(item.status)}</TableCell>
                 <TableCell>
                   <DropdownMenu>

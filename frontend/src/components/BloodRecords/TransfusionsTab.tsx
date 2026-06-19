@@ -8,6 +8,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Badge } from "@/components/ui/badge"
 import { MoreHorizontal } from "lucide-react"
 import { BLOOD_GROUPS, WARDS, URGENCY_LEVELS } from "./constants"
+import { formatDateTime } from "./utils"
 import { TransfusionsTabProps, TransfusionItem } from "./types"
 import Pagination from "@/components/Pagination"
 
@@ -131,7 +132,7 @@ export default function TransfusionsTab({
                     <TableCell className="text-sm">
                       {item.unitsRequested} req / {item.unitsUsed} issued
                     </TableCell>
-                    <TableCell className="text-sm">{item.dateTime}</TableCell>
+                    <TableCell className="text-sm">{formatDateTime(item.dateTime)}</TableCell>
                     <TableCell>{getStatusBadge(item.status)}</TableCell>
                     <TableCell className="text-sm font-mono">{item.loggedBy}</TableCell>
                     <TableCell>

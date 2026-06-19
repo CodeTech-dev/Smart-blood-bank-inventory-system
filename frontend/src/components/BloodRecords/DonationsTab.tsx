@@ -4,7 +4,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { MoreHorizontal, Filter } from "lucide-react"
 import { DonationsTabProps, DonationItem } from "./types"
-import { getStatusBadge } from "./utils"
+import { getStatusBadge, formatDate } from "./utils"
 import Pagination from "@/components/Pagination"
 
 export default function DonationsTab({
@@ -43,7 +43,7 @@ export default function DonationsTab({
                 <TableCell className="font-medium">{item.donorId}</TableCell>
                 <TableCell>{item.bloodGroup}</TableCell>
                 <TableCell>{item.volume}</TableCell>
-                <TableCell>{item.donationDate}</TableCell>
+                <TableCell>{formatDate(item.donationDate)}</TableCell>
                 <TableCell>{getStatusBadge(item.screeningStatus)}</TableCell>
                 <TableCell>
                   <DropdownMenu>

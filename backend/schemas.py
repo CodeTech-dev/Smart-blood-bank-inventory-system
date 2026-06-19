@@ -31,10 +31,16 @@ class InventoryCreate(BaseModel):
     quantity: int
     collectionDate: str
     expiryDate: str
-    status: str
+    # status is intentionally removed — backend calculates this automatically
 
-class InventoryOut(InventoryCreate):
+class InventoryOut(BaseModel):
     id: int
+    bloodGroup: str
+    component: str
+    quantity: int
+    collectionDate: str
+    expiryDate: str
+    status: str  # computed by backend, read-only on frontend
     class Config:
         from_attributes = True
 

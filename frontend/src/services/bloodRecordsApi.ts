@@ -43,7 +43,7 @@ export async function fetchInventory(): Promise<InventoryItem[]> {
   return res.json()
 }
 
-export async function createInventory(data: Omit<InventoryItem, "id">): Promise<InventoryItem> {
+export async function createInventory(data: Omit<InventoryItem, "id" | "status">): Promise<InventoryItem> {
   const res = await apiFetch("/inventory/", {
     method: "POST",
     body: JSON.stringify(data),
@@ -51,7 +51,7 @@ export async function createInventory(data: Omit<InventoryItem, "id">): Promise<
   return res.json()
 }
 
-export async function updateInventory(id: number, data: Partial<InventoryItem>): Promise<InventoryItem> {
+export async function updateInventory(id: number, data: Partial<Omit<InventoryItem, "id" | "status">>): Promise<InventoryItem> {
   const res = await apiFetch(`/inventory/${id}`, {
     method: "PUT",
     body: JSON.stringify(data),

@@ -126,7 +126,6 @@ export function useBloodRecords() {
           quantity: parseInt(formData.quantity),
           collectionDate: formData.collectionDate,
           expiryDate: formData.expiryDate || calculateExpiryDate(formData.collectionDate),
-          status: formData.status || "Available",
         })
 
         setInventoryData((prev) => [...prev, created])
@@ -194,7 +193,6 @@ export function useBloodRecords() {
           quantity: parseInt(formData.quantity),
           collectionDate: formData.collectionDate,
           expiryDate: formData.expiryDate,
-          status: formData.status,
         })
 
         setInventoryData((prev) => prev.map((i) => (i.id === updated.id ? updated : i)))

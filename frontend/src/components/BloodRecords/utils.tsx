@@ -39,3 +39,37 @@ export function filterInventoryData(
     return true
   })
 }
+
+/**
+ * Formats an ISO date string (YYYY-MM-DD) to DD/MM/YYYY for display
+ */
+export function formatDate(dateStr: string): string {
+  if (!dateStr) return "—"
+  try {
+    const [year, month, day] = dateStr.split("T")[0].split("-")
+    return `${day}/${month}/${year}`
+  } catch {
+    return dateStr
+  }
+}
+
+/**
+ * Formats an ISO datetime string to DD/MM/YYYY HH:mm for display
+ */
+export function formatDateTime(dateStr: string): string {
+  if (!dateStr) return "—"
+  try {
+    const [datePart, timePart] = dateStr.includes("T")
+      ? dateStr.split("T")
+      : [dateStr, null]
+    const [year, month, day] = datePart.split("-")
+    const formatted = `${day}/${month}/${year}`
+    if (timePart) {
+      const time = timePart.slice(0, 5)
+      return `${formatted} ${time}`
+    }
+    return formatted
+  } catch {
+    return dateStr
+  }
+}
