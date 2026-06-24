@@ -10,6 +10,8 @@ import HelpPage from './pages/Help'
 import LogoutPage from './pages/Logout'
 import LoginPage from './pages/Login'
 import RegisterPage from './pages/Register'
+import ForgotPasswordPage from "./pages/ForgotPassword"
+import ResetPasswordPage from "./pages/ResetPassword"
 
 function MainLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -48,6 +50,8 @@ export default function App() {
       <Route path="/reports" element={<ProtectedRoute><MainLayout><ReportsPage /></MainLayout></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><MainLayout><SettingsPage /></MainLayout></ProtectedRoute>} />
       <Route path="/help" element={<ProtectedRoute><MainLayout><HelpPage /></MainLayout></ProtectedRoute>} />
+      <Route path="/forgot-password" element={<AuthRoute><ForgotPasswordPage /></AuthRoute>} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="/logout" element={<ProtectedRoute><MainLayout><LogoutPage /></MainLayout></ProtectedRoute>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

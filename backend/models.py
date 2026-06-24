@@ -1,6 +1,7 @@
 from sqlalchemy import Column, Integer, String, DateTime
 from database import Base
 
+
 class User(Base):
     __tablename__ = "users"
     id = Column(Integer, primary_key=True, index=True)
@@ -58,3 +59,11 @@ class Settings(Base):
     o_neg = Column(Integer, default=0)
     ab_pos = Column(Integer, default=0)
     ab_neg = Column(Integer, default=0)
+
+class PasswordResetToken(Base):
+    __tablename__ = "password_reset_tokens"
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, index=True)
+    token = Column(String, unique=True, index=True)
+    expires_at = Column(DateTime)  # ISO format string
+    used = Column(Integer, default=0)  # 0 = unused, 1 = used

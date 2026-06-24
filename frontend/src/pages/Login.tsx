@@ -74,7 +74,15 @@ export default function LoginPage() {
           >
             {isLoading ? "Signing in..." : "Sign In"}
           </Button>
-          <p className="text-center text-sm text-gray-500">
+            <div className="text-center">
+              <Link
+                to="/forgot-password"
+                className="text-sm text-[#A32D2D] hover:underline"
+              >
+                Forgot your password?
+              </Link>
+            </div>
+            <p className="text-center text-sm text-slate-500">
             Don't have an account?{" "}
             <Link to="/register" className="text-[#A32D2D] hover:underline font-medium">
               Register
