@@ -64,6 +64,7 @@ class TransfusionCreate(BaseModel):
     patientAge: str
     patientGender: str
     bloodGroup: str
+    component: Optional[str] = None
     unitsRequested: int = 0
     unitsUsed: int = 0
     dateTime: str

@@ -99,6 +99,7 @@ export default function TransfusionsTab({
               <TableRow>
                 <TableHead>Patient</TableHead>
                 <TableHead>Blood Group</TableHead>
+                <TableHead>Component</TableHead>
                 <TableHead>Indication</TableHead>
                 <TableHead>Ward</TableHead>
                 <TableHead>Urgency</TableHead>
@@ -126,6 +127,7 @@ export default function TransfusionsTab({
                       </div>
                     </TableCell>
                     <TableCell>{item.bloodGroup}</TableCell>
+                    <TableCell>{item.component}</TableCell>
                     <TableCell className="text-sm">{item.clinicalIndication}</TableCell>
                     <TableCell className="text-sm">{item.ward}</TableCell>
                     <TableCell>{getUrgencyBadge(item.urgencyLevel)}</TableCell>

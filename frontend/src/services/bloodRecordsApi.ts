@@ -26,6 +26,7 @@ interface TransfusionItem {
   patientAge: string
   patientGender: string
   bloodGroup: string
+  component: string
   unitsRequested: number
   unitsUsed: number
   dateTime: string

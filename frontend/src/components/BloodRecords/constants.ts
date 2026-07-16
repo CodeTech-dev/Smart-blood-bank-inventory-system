@@ -4,6 +4,16 @@ export const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"]
 // Blood component types
 export const BLOOD_COMPONENTS = ["Whole Blood", "Red Blood Cells", "Plasma", "Platelets"]
 
+// Clinical indication options
+export const CLINICAL_INDICATIONS = [
+  "Anaemia",
+  "Trauma / Haemorrhage",
+  "Surgical Blood Loss",
+  "Obstetric Emergency",
+  "Haematological Disorder",
+  "Neonatal Transfusion",
+]
+
 // Inventory status options
 export const INVENTORY_STATUSES = ["Available", "Low", "Expired"]
 
@@ -258,13 +268,3 @@ export const URGENCY_LEVELS = ["Routine", "Urgent", "Emergency"]
 export const TRANSFUSION_STATUSES = ["Pending", "Issued", "Completed", "Cancelled"]
 
 export const GENDERS = ["Male", "Female", "Other"]
-
-export const CLINICAL_INDICATIONS = [
-  "Anaemia",
-  "Surgical Blood Loss",
-  "Trauma / Haemorrhage",
-  "Haematological Disorder",
-  "Obstetric Emergency",
-  "Neonatal Transfusion",
-  "Other",
-]

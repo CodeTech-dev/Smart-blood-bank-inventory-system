@@ -3,7 +3,7 @@ export type Tab = "inventory" | "donations" | "transfusions"
 
 // Form data shared across all tabs
 export interface FormData {
-  // Inventory fields
+  // Shared fields
   bloodGroup: string
   component: string
   quantity: string
@@ -62,6 +62,7 @@ export interface TransfusionItem {
   patientAge: string
   patientGender: string
   bloodGroup: string
+  component: string
   unitsRequested: number
   unitsUsed: number
   dateTime: string

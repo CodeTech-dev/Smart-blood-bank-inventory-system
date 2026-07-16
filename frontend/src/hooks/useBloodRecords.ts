@@ -147,7 +147,7 @@ export function useBloodRecords() {
         setDonationsData((prev) => [...prev, created])
         toast({ title: "Success", description: "Donation recorded successfully" })
       } else if (activeTab === "transfusions") {
-        if (!formData.patientId || !formData.patientName || !formData.patientAge || !formData.patientGender || !formData.bloodGroup || !formData.unitsRequested || !formData.dateTime || !formData.ward || !formData.clinicalIndication || !formData.urgencyLevel || !formData.transfusionStatus) {
+        if (!formData.patientId || !formData.patientName || !formData.patientAge || !formData.patientGender || !formData.bloodGroup || !formData.component || !formData.unitsRequested || !formData.dateTime || !formData.ward || !formData.clinicalIndication || !formData.urgencyLevel || !formData.transfusionStatus) {
           toast({ title: "Validation Error", description: "Please fill in all required fields", variant: "destructive" })
           return
         }
@@ -158,6 +158,7 @@ export function useBloodRecords() {
           patientAge: formData.patientAge,
           patientGender: formData.patientGender,
           bloodGroup: formData.bloodGroup,
+          component: formData.component,
           unitsRequested: parseInt(formData.unitsRequested),
           unitsUsed: parseInt(formData.unitsUsed) || 0,
           dateTime: formData.dateTime,
@@ -215,6 +216,7 @@ export function useBloodRecords() {
           patientAge: formData.patientAge,
           patientGender: formData.patientGender,
           bloodGroup: formData.bloodGroup,
+          component: formData.component,
           unitsRequested: parseInt(formData.unitsRequested),
           unitsUsed: parseInt(formData.unitsUsed) || 0,
           dateTime: formData.dateTime,

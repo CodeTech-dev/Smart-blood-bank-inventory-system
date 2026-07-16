@@ -20,7 +20,7 @@ function MainLayout({ children }: { children: React.ReactNode }) {
       <main className="flex-1 ml-64 p-8">
         {children}
       </main>
-    </div>
+    </div> 
   )
 }
 

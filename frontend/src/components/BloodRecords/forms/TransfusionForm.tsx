@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import {
   BLOOD_GROUPS, WARDS, URGENCY_LEVELS,
-  TRANSFUSION_STATUSES, GENDERS, CLINICAL_INDICATIONS
+  TRANSFUSION_STATUSES, GENDERS, CLINICAL_INDICATIONS, BLOOD_COMPONENTS
 } from "../constants"
 import { TransfusionFormProps } from "../types"
 
@@ -65,6 +65,15 @@ export default function TransfusionForm({
           <SelectTrigger><SelectValue placeholder="Select blood group" /></SelectTrigger>
           <SelectContent>
             {BLOOD_GROUPS.map((g) => <SelectItem key={g} value={g}>{g}</SelectItem>)}
+          </SelectContent>
+        </Select>
+      </div>
+      <div>
+        <Label>Blood Component <span className="text-red-500">*</span></Label>
+        <Select value={formData.component} onValueChange={(v) => setFormData({ ...formData, component: v })}>
+          <SelectTrigger><SelectValue placeholder="Select component" /></SelectTrigger>
+          <SelectContent>
+            {BLOOD_COMPONENTS.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
           </SelectContent>
         </Select>
       </div>

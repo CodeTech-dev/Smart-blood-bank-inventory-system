@@ -37,6 +37,7 @@ class Transfusion(Base):
     patientAge = Column(String)
     patientGender = Column(String)
     bloodGroup = Column(String)
+    component = Column(String, nullable=True)
     unitsRequested = Column(Integer, default=0)
     unitsUsed = Column(Integer, default=0)
     dateTime = Column(String)
