@@ -33,9 +33,6 @@ class Transfusion(Base):
     __tablename__ = "transfusions"
     id = Column(Integer, primary_key=True, index=True)
     patientId = Column(String)
-    patientName = Column(String)
-    patientAge = Column(String)
-    patientGender = Column(String)
     bloodGroup = Column(String)
     component = Column(String, nullable=True)
     unitsRequested = Column(Integer, default=0)
@@ -44,7 +41,6 @@ class Transfusion(Base):
     ward = Column(String)
     doctor = Column(String, nullable=True)
     clinicalIndication = Column(String)
-    urgencyLevel = Column(String)
     status = Column(String, default="Pending")
     loggedBy = Column(String, nullable=True)
 

@@ -22,9 +22,6 @@ interface DonationItem {
 interface TransfusionItem {
   id: number
   patientId: string
-  patientName: string
-  patientAge: string
-  patientGender: string
   bloodGroup: string
   component: string
   unitsRequested: number
@@ -33,7 +30,6 @@ interface TransfusionItem {
   ward: string
   doctor: string
   clinicalIndication: string
-  urgencyLevel: string
   status: string
   loggedBy: string
 }

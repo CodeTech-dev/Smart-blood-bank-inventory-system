@@ -23,12 +23,8 @@ export interface FormData {
   dateTime: string
   ward: string
   doctor: string
-  patientName: string
-  patientAge: string
-  patientGender: string
   unitsRequested: string
   clinicalIndication: string
-  urgencyLevel: string
   transfusionStatus: string
   loggedBy: string
 }
@@ -58,9 +54,6 @@ export interface DonationItem {
 export interface TransfusionItem {
   id: number
   patientId: string
-  patientName: string
-  patientAge: string
-  patientGender: string
   bloodGroup: string
   component: string
   unitsRequested: number
@@ -69,7 +62,6 @@ export interface TransfusionItem {
   ward: string
   doctor?: string
   clinicalIndication: string
-  urgencyLevel: string
   status: string
   loggedBy: string
 }

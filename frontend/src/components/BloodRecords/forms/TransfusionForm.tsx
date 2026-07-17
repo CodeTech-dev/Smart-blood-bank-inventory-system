@@ -3,8 +3,8 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import {
-  BLOOD_GROUPS, WARDS, URGENCY_LEVELS,
-  TRANSFUSION_STATUSES, GENDERS, CLINICAL_INDICATIONS, BLOOD_COMPONENTS
+  BLOOD_GROUPS, WARDS,
+  TRANSFUSION_STATUSES, CLINICAL_INDICATIONS, BLOOD_COMPONENTS
 } from "../constants"
 import { TransfusionFormProps } from "../types"
 
@@ -13,47 +13,6 @@ export default function TransfusionForm({
 }: TransfusionFormProps) {
   return (
     <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
-
-      {/* Patient Demographics */}
-      <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
-        Patient Demographics
-      </p>
-      <div>
-        <Label>Patient ID <span className="text-red-500">*</span></Label>
-        <Input
-          placeholder="Enter patient ID"
-          value={formData.patientId}
-          onChange={(e) => setFormData({ ...formData, patientId: e.target.value })}
-        />
-      </div>
-      <div>
-        <Label>Patient Name <span className="text-red-500">*</span></Label>
-        <Input
-          placeholder="Enter patient name"
-          value={formData.patientName}
-          onChange={(e) => setFormData({ ...formData, patientName: e.target.value })}
-        />
-      </div>
-      <div className="flex gap-3">
-        <div className="flex-1">
-          <Label>Age <span className="text-red-500">*</span></Label>
-          <Input
-            type="number"
-            placeholder="Age"
-            value={formData.patientAge}
-            onChange={(e) => setFormData({ ...formData, patientAge: e.target.value })}
-          />
-        </div>
-        <div className="flex-1">
-          <Label>Gender <span className="text-red-500">*</span></Label>
-          <Select value={formData.patientGender} onValueChange={(v) => setFormData({ ...formData, patientGender: v })}>
-            <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
-            <SelectContent>
-              {GENDERS.map((g) => <SelectItem key={g} value={g}>{g}</SelectItem>)}
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
 
       {/* Blood & Units */}
       <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-2">
@@ -111,16 +70,6 @@ export default function TransfusionForm({
           </SelectContent>
         </Select>
       </div>
-      <div>
-        <Label>Urgency Level <span className="text-red-500">*</span></Label>
-        <Select value={formData.urgencyLevel} onValueChange={(v) => setFormData({ ...formData, urgencyLevel: v })}>
-          <SelectTrigger><SelectValue placeholder="Select urgency" /></SelectTrigger>
-          <SelectContent>
-            {URGENCY_LEVELS.map((u) => <SelectItem key={u} value={u}>{u}</SelectItem>)}
-          </SelectContent>
-        </Select>
-      </div>
-
       {/* Logistics */}
       <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-2">
         Logistics

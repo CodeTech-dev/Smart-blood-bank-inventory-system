@@ -1,5 +1,5 @@
 import os
-import pickle
+import joblib
 import numpy as np
 import pandas as pd
 
@@ -9,10 +9,10 @@ MODEL_PATH = os.path.join(BASE_DIR, "models", "blood_demand_rf_deploy_model.pkl"
 FEATURES_PATH = os.path.join(BASE_DIR, "models", "blood_demand_rf_deploy_features.pkl")
 
 with open(MODEL_PATH, "rb") as f:
-    rf_deploy_model = pickle.load(f)
+    rf_deploy_model = joblib.load(f)
 
 with open(FEATURES_PATH, "rb") as f:
-    deploy_feature_cols = pickle.load(f)
+    deploy_feature_cols = joblib.load(f)
 
 BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"]
 BLOOD_COMPONENTS = ["Whole Blood", "FFP"]

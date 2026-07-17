@@ -60,9 +60,6 @@ class DonationOut(DonationCreate):
 # Transfusion
 class TransfusionCreate(BaseModel):
     patientId: str
-    patientName: str
-    patientAge: str
-    patientGender: str
     bloodGroup: str
     component: Optional[str] = None
     unitsRequested: int = 0
@@ -71,7 +68,6 @@ class TransfusionCreate(BaseModel):
     ward: str
     doctor: Optional[str] = None
     clinicalIndication: str
-    urgencyLevel: str
     status: str = "Pending"
     loggedBy: Optional[str] = None
 
