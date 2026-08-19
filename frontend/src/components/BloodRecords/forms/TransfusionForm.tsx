@@ -14,6 +14,19 @@ export default function TransfusionForm({
   return (
     <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
 
+      {/* Patient Info */}
+      <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-2">
+        Patient Info
+      </p>
+      <div>
+        <Label>Patient ID <span className="text-red-500">*</span></Label>
+        <Input
+          placeholder="Enter patient ID"
+          value={formData.patientId}
+          onChange={(e) => setFormData({ ...formData, patientId: e.target.value })}
+        />
+      </div>
+
       {/* Blood & Units */}
       <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-2">
         Blood Request

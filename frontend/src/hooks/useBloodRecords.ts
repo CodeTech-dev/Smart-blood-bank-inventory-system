@@ -19,7 +19,6 @@ const initialFormData: FormData = {
   expiryDate: "",
   status: "",
   donorId: "",
-  volume: "",
   donationDate: "",
   screeningStatus: "",
   patientId: "",
@@ -94,8 +93,7 @@ export function useBloodRecords() {
     setFormData({
       ...initialFormData,
       ...item,
-      quantity: String((item as InventoryItem).quantity ?? ""),
-      volume: String((item as DonationItem).volume ?? ""),
+      quantity: String(("quantity" in item ? item.quantity : "") ?? ""),
       unitsRequested: String((item as TransfusionItem).unitsRequested ?? ""),
       unitsUsed: String((item as TransfusionItem).unitsUsed ?? ""),
       transfusionStatus: (item as TransfusionItem).status ?? "",
@@ -127,7 +125,7 @@ export function useBloodRecords() {
         setInventoryData((prev) => [...prev, created])
         toast({ title: "Success", description: "Stock added successfully" })
       } else if (activeTab === "donations") {
-        if (!formData.donorId || !formData.bloodGroup || !formData.volume || !formData.donationDate) {
+        if (!formData.donorId || !formData.bloodGroup || !formData.quantity || !formData.donationDate) {
           toast({ title: "Validation Error", description: "Please fill in all required fields", variant: "destructive" })
           return
         }
@@ -135,7 +133,7 @@ export function useBloodRecords() {
         const created = await api.createDonation({
           donorId: formData.donorId,
           bloodGroup: formData.bloodGroup,
-          volume: parseInt(formData.volume),
+          quantity: parseInt(formData.quantity),
           donationDate: formData.donationDate,
           screeningStatus: formData.screeningStatus || "Pending",
         })
@@ -194,7 +192,7 @@ export function useBloodRecords() {
         const updated = await api.updateDonation(editingItem.id, {
           donorId: formData.donorId,
           bloodGroup: formData.bloodGroup,
-          volume: parseInt(formData.volume),
+          quantity: parseInt(formData.quantity),
           donationDate: formData.donationDate,
           screeningStatus: formData.screeningStatus,
         })

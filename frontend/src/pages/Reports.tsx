@@ -101,7 +101,7 @@ export default function ReportsPage() {
     [inventory, fromDate, toDate]
   )
 
-  const totalDonations = filteredDonations.reduce((sum, d) => sum + d.volume, 0)
+  const totalDonations = filteredDonations.reduce((sum, d) => sum + d.quantity, 0)
   const totalTransfusions = filteredTransfusions.reduce((sum, t) => sum + t.unitsUsed, 0)
   const unitsExpired = expiredInventory.reduce((sum, i) => sum + i.quantity, 0)
   const totalHandled = totalDonations + totalTransfusions
@@ -121,7 +121,7 @@ export default function ReportsPage() {
     filteredDonations.forEach((d) => {
       const label = monthLabel(d.donationDate)
       if (!months[label]) months[label] = { donations: 0, transfusions: 0 }
-      months[label].donations += d.volume
+      months[label].donations += d.quantity
     })
     filteredTransfusions.forEach((t) => {
       const label = monthLabel(t.dateTime)
@@ -135,7 +135,7 @@ export default function ReportsPage() {
     return BLOOD_GROUPS.map((group) => {
       const donated = filteredDonations
         .filter((d) => d.bloodGroup === group)
-        .reduce((sum, d) => sum + d.volume, 0)
+        .reduce((sum, d) => sum + d.quantity, 0)
       const transfused = filteredTransfusions
         .filter((t) => t.bloodGroup === group)
         .reduce((sum, t) => sum + t.unitsUsed, 0)

@@ -14,7 +14,7 @@ interface DonationItem {
   id: number
   donorId: string
   bloodGroup: string
-  volume: number
+  quantity: number
   donationDate: string
   screeningStatus: string
 }

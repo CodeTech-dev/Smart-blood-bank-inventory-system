@@ -46,16 +46,16 @@ export default function DonationForm({
         </Select>
       </div>
 
-      {/* Volume Field */}
+      {/* Quantity Field */}
       <div>
         <Label>
-          Volume (ml) <span className="text-red-500">*</span>
+          Quantity (units) <span className="text-red-500">*</span>
         </Label>
         <Input
           type="number"
-          placeholder="Enter volume"
-          value={formData.volume}
-          onChange={(e) => setFormData({ ...formData, volume: e.target.value })}
+          placeholder="Enter quantity"
+          value={formData.quantity}
+          onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
         />
       </div>
 

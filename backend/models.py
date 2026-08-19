@@ -25,7 +25,7 @@ class Donation(Base):
     id = Column(Integer, primary_key=True, index=True)
     donorId = Column(String)
     bloodGroup = Column(String)
-    volume = Column(Integer)
+    quantity = Column(Integer)
     donationDate = Column(String)
     screeningStatus = Column(String)
 

@@ -13,7 +13,6 @@ export interface FormData {
 
   // Donation fields
   donorId: string
-  volume: string
   donationDate: string
   screeningStatus: string
 
@@ -45,7 +44,7 @@ export interface DonationItem {
   id: number
   donorId: string
   bloodGroup: string
-  volume: number
+  quantity: number
   donationDate: string
   screeningStatus: string
 }

@@ -48,7 +48,7 @@ class InventoryOut(BaseModel):
 class DonationCreate(BaseModel):
     donorId: str
     bloodGroup: str
-    volume: int
+    quantity: int
     donationDate: str
     screeningStatus: str
 

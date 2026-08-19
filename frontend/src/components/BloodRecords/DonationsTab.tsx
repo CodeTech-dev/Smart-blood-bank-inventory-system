@@ -31,7 +31,7 @@ export default function DonationsTab({
             <TableRow>
               <TableHead>Donor ID</TableHead>
               <TableHead>Blood Group</TableHead>
-              <TableHead>Volume (ml)</TableHead>
+              <TableHead>Quantity (units)</TableHead>
               <TableHead>Donation Date</TableHead>
               <TableHead>Screening Status</TableHead>
               <TableHead className="w-12.5">Actions</TableHead>
@@ -42,7 +42,7 @@ export default function DonationsTab({
               <TableRow key={item.id}>
                 <TableCell className="font-medium">{item.donorId}</TableCell>
                 <TableCell>{item.bloodGroup}</TableCell>
-                <TableCell>{item.volume}</TableCell>
+                <TableCell>{item.quantity}</TableCell>
                 <TableCell>{formatDate(item.donationDate)}</TableCell>
                 <TableCell>{getStatusBadge(item.screeningStatus)}</TableCell>
                 <TableCell>

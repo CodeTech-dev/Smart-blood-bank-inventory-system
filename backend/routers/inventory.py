@@ -36,6 +36,11 @@ def get_threshold_for_group(blood_group: str, settings) -> int:
     }
     return mapping.get(blood_group, 0)
 
+
+def calculate_inventory_status(blood_group: str, quantity: int, expiry_date: str, settings) -> str:
+    threshold = get_threshold_for_group(blood_group, settings) if settings else 0
+    return calculate_status(quantity, expiry_date, threshold)
+
 @router.get("/", response_model=list[schemas.InventoryOut])
 def get_all(db: Session = Depends(get_db), current_user: user_models.User = Depends(get_current_user)):
     return db.query(models.Inventory).all()
@@ -46,14 +51,10 @@ def create(
     db: Session = Depends(get_db),
     current_user: user_models.User = Depends(get_current_user)
 ):
-    # Fetch user's threshold settings
     settings = db.query(models.Settings).filter(
         models.Settings.user_id == current_user.id
     ).first()
-    threshold = get_threshold_for_group(item.bloodGroup, settings) if settings else 0
-    
-    # Calculate status automatically — ignore whatever client sent
-    auto_status = calculate_status(item.quantity, item.expiryDate, threshold)
+    auto_status = calculate_inventory_status(item.bloodGroup, item.quantity, item.expiryDate, settings)
     
     record = models.Inventory(
         bloodGroup=item.bloodGroup,
@@ -81,12 +82,10 @@ def update(
     if not record:
         raise HTTPException(status_code=404, detail="Record not found")
     
-    # Recalculate status on every update
     settings = db.query(models.Settings).filter(
         models.Settings.user_id == current_user.id
     ).first()
-    threshold = get_threshold_for_group(item.bloodGroup, settings) if settings else 0
-    auto_status = calculate_status(item.quantity, item.expiryDate, threshold)
+    auto_status = calculate_inventory_status(item.bloodGroup, item.quantity, item.expiryDate, settings)
     
     record.bloodGroup = item.bloodGroup
     record.component = item.component
