@@ -45,7 +45,7 @@ export default function LogoutPage() {
           <div>
             <h2 className="text-lg font-semibold text-gray-900">Sign Out</h2>
             <p className="text-sm text-gray-500 mt-1">
-              Are you sure you want to log out of Blood Bank MS?
+              Are you sure you want to log out of BloodLine?
             </p>
           </div>
 

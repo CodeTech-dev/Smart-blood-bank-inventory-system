@@ -34,7 +34,7 @@ export default function HelpPage() {
       {/* Page Header */}
       <div>
         <h1 className="text-2xl font-semibold text-gray-900">Help Center</h1>
-        <p className="text-sm text-gray-500 mt-1">Get help and support for BloodBank MS</p>
+        <p className="text-sm text-gray-500 mt-1">Get help and support for BloodLine</p>
       </div>
 
       {/* Help Options */}
@@ -61,15 +61,15 @@ export default function HelpPage() {
       {/* Additional Info */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg font-medium">About BloodBank MS</CardTitle>
+          <CardTitle className="text-lg font-medium">About BloodLine</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           <p className="text-sm text-gray-600">
-            BloodBank MS is a smart blood bank inventory management system designed to help hospital staff efficiently manage blood inventory, track donations and transfusions, and forecast demand.
+            BloodLine is a smart blood bank inventory management system designed to help hospital staff efficiently manage blood inventory, track donations and transfusions, and forecast demand.
           </p>
           <div className="pt-4 border-t mt-4">
             <p className="text-xs text-gray-400">Version 1.0.0</p>
-            <p className="text-xs text-gray-400">© 2024 BloodBank MS. All rights reserved.</p>
+            <p className="text-xs text-gray-400">© 2024 BloodLine. All rights reserved.</p>
           </div>
         </CardContent>
       </Card>

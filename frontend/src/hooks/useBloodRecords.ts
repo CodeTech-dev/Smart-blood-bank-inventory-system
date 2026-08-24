@@ -11,7 +11,7 @@ import {
   DeleteTarget,
 } from "@/components/BloodRecords/types"
 
-const initialFormData: FormData = {
+const initialFormData = {
   bloodGroup: "",
   component: "",
   quantity: "",
@@ -26,11 +26,10 @@ const initialFormData: FormData = {
   unitsUsed: "",
   dateTime: "",
   ward: "",
-  doctor: "",
   clinicalIndication: "",
   transfusionStatus: "",
   loggedBy: "",
-}
+} as FormData
 
 export function useBloodRecords() {
   const { toast } = useToast()
@@ -154,11 +153,10 @@ export function useBloodRecords() {
           unitsUsed: parseInt(formData.unitsUsed) || 0,
           dateTime: formData.dateTime,
           ward: formData.ward,
-          doctor: formData.doctor || "",
           clinicalIndication: formData.clinicalIndication,
           status: formData.transfusionStatus,
           loggedBy: formData.loggedBy,
-        })
+        } as Parameters<typeof api.createTransfusion>[0])
 
         setTransfusionsData((prev) => [...prev, created])
         toast({ title: "Success", description: "Transfusion recorded successfully" })
@@ -208,11 +206,10 @@ export function useBloodRecords() {
           unitsUsed: parseInt(formData.unitsUsed) || 0,
           dateTime: formData.dateTime,
           ward: formData.ward,
-          doctor: formData.doctor || "",
           clinicalIndication: formData.clinicalIndication,
           status: formData.transfusionStatus,
           loggedBy: formData.loggedBy,
-        })
+        } as Partial<TransfusionItem>)
 
         setTransfusionsData((prev) => prev.map((i) => (i.id === updated.id ? updated : i)))
         toast({ title: "Success", description: "Transfusion updated successfully" })

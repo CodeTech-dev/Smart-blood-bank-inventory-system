@@ -1,97 +1,100 @@
 import os
-import joblib
+import json
 import numpy as np
-import pandas as pd
+import tensorflow as tf
+import joblib
 
-# ── Load model artifacts once on module import ─────────────────────────────
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "models", "blood_demand_rf_deploy_model.pkl")
-FEATURES_PATH = os.path.join(BASE_DIR, "models", "blood_demand_rf_deploy_features.pkl")
+ARTIFACT_DIR = os.path.join(BASE_DIR, "models")
 
-with open(MODEL_PATH, "rb") as f:
-    rf_deploy_model = joblib.load(f)
+MODEL_PATH = os.path.join(ARTIFACT_DIR, "lstm_demand_model.keras")
+SCALERS_PATH = os.path.join(ARTIFACT_DIR, "lstm_scalers.pkl")
+METADATA_PATH = os.path.join(ARTIFACT_DIR, "lstm_metadata.json")
 
-with open(FEATURES_PATH, "rb") as f:
-    deploy_feature_cols = joblib.load(f)
+# ── Load artifacts once on module import ────────────────────────
+lstm_model = tf.keras.models.load_model(MODEL_PATH)
+lstm_scalers = joblib.load(SCALERS_PATH)
+with open(METADATA_PATH) as f:
+    lstm_metadata = json.load(f)
+
+SEQ_LEN = lstm_metadata["seq_len"]
 
 BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"]
 BLOOD_COMPONENTS = ["Whole Blood", "FFP"]
-TARGET = "units_requested"
 
 
-def predict_next_month_demand(
-    recent_records_df: pd.DataFrame,
-    blood_group: str,
-    blood_component: str,
-    target_month: int,
+def build_series_id(blood_group: str, blood_component: str) -> str:
+    """Converts 'O+', 'Whole Blood' -> 'O+_WholeBlood' to match training format."""
+    comp_clean = blood_component.replace(" ", "")
+    return f"{blood_group}_{comp_clean}"
+
+
+def predict_next_month(
+    series_id: str,
+    last_n_months_values: list,
 ) -> float:
     """
-    Predicts units_requested for the next month for a given
-    blood_group + blood_component combination.
-
-    recent_records_df must have columns:
-        date, blood_group, blood_component, units_requested
-    containing aggregated monthly demand — at least 3 months of history
-    for this specific blood_group/component combination.
-
-    Returns predicted units_requested (rounded to 1 decimal place).
-    Raises ValueError if fewer than 3 months of history are available.
+    series_id: e.g. 'O+_WholeBlood'
+    last_n_months_values: list of the last seq_len real units_requested values,
+                           in chronological order (oldest to newest)
+    Returns predicted units_requested for the next month, in real units.
+    Raises ValueError if series is unknown or history length is wrong.
     """
-    series = recent_records_df[
-        (recent_records_df["blood_group"] == blood_group) &
-        (recent_records_df["blood_component"] == blood_component)
-    ].sort_values("date")
-
-    if len(series) < 3:
+    if series_id not in lstm_scalers:
         raise ValueError(
-            f"Need at least 3 months of history for {blood_group} {blood_component}. "
-            f"Only {len(series)} month(s) found."
+            f"Unknown series_id '{series_id}'. "
+            f"Known series: {list(lstm_scalers.keys())}"
         )
 
-    last_3 = series[TARGET].values[-3:]
+    if len(last_n_months_values) != SEQ_LEN:
+        raise ValueError(
+            f"Expected {SEQ_LEN} months of history for {series_id}, "
+            f"got {len(last_n_months_values)}"
+        )
 
-    row = {
-        "month": target_month,
-        "is_festive_period": 1 if target_month in [12, 1] else 0,
-        "demand_lag1": last_3[-1],
-        "demand_lag2": last_3[-2],
-        "rolling_mean_3": np.mean(last_3),
-        "rolling_std_3": np.std(last_3, ddof=1),
-    }
+    scaler = lstm_scalers[series_id]
 
-    # One-hot encode blood_group and blood_component to match training columns
-    for col in deploy_feature_cols:
-        if col.startswith("bg_"):
-            row[col] = 1 if col == f"bg_{blood_group}" else 0
-        elif col.startswith("comp_"):
-            comp_clean = blood_component.replace(" ", "")
-            row[col] = 1 if col == f"comp_{comp_clean}" else 0
+    values_arr = np.array(last_n_months_values).reshape(-1, 1)
+    scaled_values = scaler.transform(values_arr).flatten()
 
-    row_df = pd.DataFrame([row])[deploy_feature_cols]
-    prediction = rf_deploy_model.predict(row_df)[0]
-    return round(float(prediction), 1)
+    X_input = scaled_values.reshape(1, SEQ_LEN, 1)
+
+    pred_scaled = lstm_model.predict(X_input, verbose=0).flatten()[0]
+    pred_real = scaler.inverse_transform([[pred_scaled]])[0][0]
+
+    return max(0, round(float(pred_real), 1))
 
 
-def forecast_all_series(
-    recent_records_df: pd.DataFrame,
-    target_month: int,
-) -> list[dict]:
+def forecast_all_series(monthly_history: dict) -> list[dict]:
     """
-    Runs predict_next_month_demand for all 16 blood_group + component
-    combinations. Returns a list of result dicts, one per combination.
-    Combinations with insufficient history return status='insufficient_history'
-    instead of a prediction.
+    monthly_history: dict mapping series_id ('O+_WholeBlood') to a list of
+    monthly totals in chronological order, e.g.
+        { "O+_WholeBlood": [65, 72, 58, 70, ...], ... }
+
+    Runs predict_next_month for all 16 blood_group + component combinations,
+    using only the LAST seq_len values of each series' history.
+    Returns a list of result dicts, one per combination. Combinations with
+    fewer than seq_len months of history return status='insufficient_history'.
     """
     results = []
     for blood_group in BLOOD_GROUPS:
         for component in BLOOD_COMPONENTS:
+            series_id = build_series_id(blood_group, component)
+            history = monthly_history.get(series_id, [])
+
+            if len(history) < SEQ_LEN:
+                results.append({
+                    "bloodGroup": blood_group,
+                    "component": component,
+                    "predictedUnits": None,
+                    "status": "insufficient_history",
+                })
+                continue
+
+            last_values = history[-SEQ_LEN:]
+
             try:
-                predicted = predict_next_month_demand(
-                    recent_records_df,
-                    blood_group,
-                    component,
-                    target_month,
-                )
+                predicted = predict_next_month(series_id, last_values)
                 results.append({
                     "bloodGroup": blood_group,
                     "component": component,
@@ -105,4 +108,5 @@ def forecast_all_series(
                     "predictedUnits": None,
                     "status": "insufficient_history",
                 })
+
     return results

@@ -69,9 +69,7 @@ export default function ResetPasswordPage() {
       <Card className="w-full max-w-md shadow-md border-slate-200">
         <CardHeader className="text-center pb-2">
           <div className="flex justify-center mb-3">
-            <div className="w-12 h-12 rounded-full bg-[#A32D2D] flex items-center justify-center">
-              <span className="text-white text-xl font-bold">B</span>
-            </div>
+            <img src="/favicon.svg" alt="BloodLine" className="w-12 h-12" />
           </div>
           <CardTitle className="text-2xl text-slate-900">Set New Password</CardTitle>
           <p className="text-sm text-slate-500 mt-1">

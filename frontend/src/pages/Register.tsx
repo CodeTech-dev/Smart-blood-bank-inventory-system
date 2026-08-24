@@ -45,9 +45,7 @@ export default function RegisterPage() {
       <Card className="w-full max-w-md shadow-md">
         <CardHeader className="text-center pb-2">
           <div className="flex justify-center mb-3">
-            <div className="w-12 h-12 rounded-full bg-[#A32D2D] flex items-center justify-center">
-              <span className="text-white text-xl font-bold">B</span>
-            </div>
+            <img src="/favicon.svg" alt="BloodLine" className="w-12 h-12" />
           </div>
           <CardTitle className="text-2xl text-gray-900">Create Account</CardTitle>
           <p className="text-sm text-gray-500 mt-1">Register for Blood Bank access</p>

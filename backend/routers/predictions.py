@@ -1,41 +1,37 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from sqlalchemy import func, extract
 from datetime import date
 import pandas as pd
 
 from database import get_db
 from auth import get_current_user
 import models
-from predictor import forecast_all_series
+from predictor import forecast_all_series, build_series_id, BLOOD_GROUPS, BLOOD_COMPONENTS
 
 router = APIRouter()
 
-
-def build_monthly_records(db: Session) -> pd.DataFrame:
+def build_monthly_history(db: Session) -> dict:
     """
-    Queries the transfusions table and aggregates units_requested
-    by year, month, blood_group, and blood_component.
-    Returns a DataFrame matching what predict_next_month_demand expects:
-    columns: date, blood_group, blood_component, units_requested
+    Queries the transfusions table and aggregates units_used by
+    year, month, blood_group, and blood_component. Returns a dict
+    mapping series_id ('O+_WholeBlood') to a chronologically ordered
+    list of monthly totals, e.g.
+        { "O+_WholeBlood": [65, 72, 58, ...], ... }
     """
     transfusions = db.query(models.Transfusion).all()
 
     if not transfusions:
-        return pd.DataFrame(
-            columns=["date", "blood_group", "blood_component", "units_requested"]
-        )
+        return {}
 
     rows = []
     for t in transfusions:
         if not t.component or not t.bloodGroup or not t.dateTime:
             continue
         try:
-            # Parse date from dateTime string
             date_part = t.dateTime.split("T")[0]
             parsed_date = pd.to_datetime(date_part)
             rows.append({
-                "date": parsed_date.replace(day=1),  # first of month for grouping
+                "date": parsed_date.replace(day=1),
                 "blood_group": t.bloodGroup,
                 "blood_component": t.component,
                 "units_requested": t.unitsUsed or 0,
@@ -44,19 +40,26 @@ def build_monthly_records(db: Session) -> pd.DataFrame:
             continue
 
     if not rows:
-        return pd.DataFrame(
-            columns=["date", "blood_group", "blood_component", "units_requested"]
-        )
+        return {}
 
     df = pd.DataFrame(rows)
-
-    # Aggregate to monthly totals per blood_group + component
     df = (
         df.groupby(["date", "blood_group", "blood_component"], as_index=False)
         .agg(units_requested=("units_requested", "sum"))
+        .sort_values("date")
     )
 
-    return df.sort_values("date").reset_index(drop=True)
+    monthly_history = {}
+    for blood_group in BLOOD_GROUPS:
+        for component in BLOOD_COMPONENTS:
+            series_id = build_series_id(blood_group, component)
+            series_df = df[
+                (df["blood_group"] == blood_group) &
+                (df["blood_component"] == component)
+            ].sort_values("date")
+            monthly_history[series_id] = series_df["units_requested"].tolist()
+
+    return monthly_history
 
 
 @router.get("/forecast")
@@ -65,20 +68,16 @@ def get_forecast(
     current_user: models.User = Depends(get_current_user),
 ):
     """
-    Returns a demand forecast for all 16 blood_group + component combinations.
-    Target month is always the next calendar month from today.
-    Combinations with insufficient history return status='insufficient_history'.
+    Returns a demand forecast for all 16 blood_group + component
+    combinations using the LSTM model. Target month is always the
+    next calendar month from today.
     """
     today = date.today()
-    # Target month: next month
-    if today.month == 12:
-        target_month = 1
-    else:
-        target_month = today.month + 1
+    target_month = 1 if today.month == 12 else today.month + 1
 
     try:
-        recent_records_df = build_monthly_records(db)
-        forecasts = forecast_all_series(recent_records_df, target_month)
+        monthly_history = build_monthly_history(db)
+        forecasts = forecast_all_series(monthly_history)
     except Exception as e:
         raise HTTPException(
             status_code=500,
@@ -115,9 +114,6 @@ def export_training_data(
                 "unitsUsed": t.unitsUsed,
                 "unitsRequested": t.unitsRequested,
                 "dateTime": t.dateTime,
-                "ward": t.ward,
-                "urgencyLevel": t.urgencyLevel,
-                "clinicalIndication": t.clinicalIndication,
             }
             for t in transfusions
         ],
@@ -136,7 +132,7 @@ def export_training_data(
             {
                 "id": d.id,
                 "bloodGroup": d.bloodGroup,
-                "volume": d.volume,
+                "quantity": d.quantity,
                 "donationDate": d.donationDate,
                 "screeningStatus": d.screeningStatus,
             }

@@ -3,8 +3,8 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import {
-  BLOOD_GROUPS, WARDS,
-  TRANSFUSION_STATUSES, CLINICAL_INDICATIONS, BLOOD_COMPONENTS
+  BLOOD_GROUPS,
+  TRANSFUSION_STATUSES, BLOOD_COMPONENTS
 } from "../constants"
 import { TransfusionFormProps } from "../types"
 
@@ -76,12 +76,11 @@ export default function TransfusionForm({
       </p>
       <div>
         <Label>Clinical Indication <span className="text-red-500">*</span></Label>
-        <Select value={formData.clinicalIndication} onValueChange={(v) => setFormData({ ...formData, clinicalIndication: v })}>
-          <SelectTrigger><SelectValue placeholder="Select indication" /></SelectTrigger>
-          <SelectContent>
-            {CLINICAL_INDICATIONS.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
-          </SelectContent>
-        </Select>
+        <Input
+          placeholder="Enter clinical indication"
+          value={formData.clinicalIndication}
+          onChange={(e) => setFormData({ ...formData, clinicalIndication: e.target.value })}
+        />
       </div>
       {/* Logistics */}
       <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-2">
@@ -89,12 +88,11 @@ export default function TransfusionForm({
       </p>
       <div>
         <Label>Requesting Ward <span className="text-red-500">*</span></Label>
-        <Select value={formData.ward} onValueChange={(v) => setFormData({ ...formData, ward: v })}>
-          <SelectTrigger><SelectValue placeholder="Select ward" /></SelectTrigger>
-          <SelectContent>
-            {WARDS.map((w) => <SelectItem key={w} value={w}>{w}</SelectItem>)}
-          </SelectContent>
-        </Select>
+        <Input
+          placeholder="Enter requesting ward"
+          value={formData.ward}
+          onChange={(e) => setFormData({ ...formData, ward: e.target.value })}
+        />
       </div>
       <div>
         <Label>Date & Time <span className="text-red-500">*</span></Label>
@@ -121,15 +119,6 @@ export default function TransfusionForm({
           onChange={(e) => setFormData({ ...formData, loggedBy: e.target.value })}
         />
       </div>
-      <div>
-        <Label>Doctor / Requesting Physician</Label>
-        <Input
-          placeholder="Doctor name (optional)"
-          value={formData.doctor}
-          onChange={(e) => setFormData({ ...formData, doctor: e.target.value })}
-        />
-      </div>
-
       {/* Buttons */}
       <div className="flex gap-3 pt-4">
         <Button variant="outline" className="flex-1" onClick={onClose} disabled={isLoading}>

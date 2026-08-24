@@ -45,7 +45,7 @@ export function Sidebar() {
       <div className="p-6 border-b border-gray-100">
         <Link to="/" className="flex items-center gap-3">
           <BloodDropIcon className="h-8 w-8 text-[#A32D2D]" />
-          <span className="font-semibold text-lg text-gray-900">BloodBank MS</span>
+          <span className="font-semibold text-lg text-gray-900">BloodLine</span>
         </Link>
       </div>
 

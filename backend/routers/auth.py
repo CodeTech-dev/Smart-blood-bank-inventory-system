@@ -91,10 +91,10 @@ def forgot_password(
         resend.Emails.send({
             "from": "onboarding@resend.dev",
             "to": user.email,
-            "subject": "Reset your Blood Bank MS password",
+            "subject": "Reset your BloodLine password",
             "html": f"""
                 <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto;">
-                    <h2 style="color: #A32D2D;">Blood Bank MS</h2>
+                    <h2 style="color: #A32D2D;">BloodLine</h2>
                     <p>You requested a password reset. Click the button below to set a new password.</p>
                     <p>This link expires in <strong>60 minutes</strong>.</p>
                     <a href="{reset_link}"

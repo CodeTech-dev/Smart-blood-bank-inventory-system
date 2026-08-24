@@ -2,7 +2,7 @@
 export const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"]
 
 // Blood component types
-export const BLOOD_COMPONENTS = ["Whole Blood", "Red Blood Cells", "Plasma", "Platelets"]
+export const BLOOD_COMPONENTS = ["Whole Blood", "FFP"]
 
 // Clinical indication options
 export const CLINICAL_INDICATIONS = [
@@ -265,6 +265,6 @@ export const TRANSFUSIONS_DATA = [
 
 export const URGENCY_LEVELS = ["Routine", "Urgent", "Emergency"]
 
-export const TRANSFUSION_STATUSES = ["Pending", "Issued", "Completed", "Cancelled"]
+export const TRANSFUSION_STATUSES = ["Pending", "Issued", "Cancelled"]
 
 export const GENDERS = ["Male", "Female", "Other"]

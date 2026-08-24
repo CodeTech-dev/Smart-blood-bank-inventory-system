@@ -1,0 +1,24 @@
+{
+  "seq_len": 3,
+  "series_ids": [
+    "A+_FFP",
+    "A+_WholeBlood",
+    "A-_FFP",
+    "A-_WholeBlood",
+    "AB+_FFP",
+    "AB+_WholeBlood",
+    "AB-_FFP",
+    "AB-_WholeBlood",
+    "B+_FFP",
+    "B+_WholeBlood",
+    "B-_FFP",
+    "B-_WholeBlood",
+    "O+_FFP",
+    "O+_WholeBlood",
+    "O-_FFP",
+    "O-_WholeBlood"
+  ],
+  "target_col": "units_requested",
+  "trained_on_rows": 576,
+  "feature_description": "Sequence of last 3 months of units_requested per series"
+}
