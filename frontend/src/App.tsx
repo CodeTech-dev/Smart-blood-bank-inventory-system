@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
+import { Toaster } from '@/components/ui/toaster'
 import { Sidebar } from './components/sidebar'
 import { isLoggedIn } from './services/authApi'
 import DashboardPage from './pages/Dashboard'
@@ -6,6 +7,7 @@ import BloodRecordsPage from './pages/BloodRecords'
 import ForecastingPage from './pages/Forecasting'
 import ReportsPage from './pages/Reports'
 import SettingsPage from './pages/Settings'
+import NotificationsPage from './pages/Notifications'
 // import HelpPage from './pages/Help'
 import LogoutPage from './pages/Logout'
 import LoginPage from './pages/Login'
@@ -40,7 +42,8 @@ function AuthRoute({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   return (
-    <Routes>
+    <>
+      <Routes>
       <Route path="/login" element={<AuthRoute><LoginPage /></AuthRoute>} />
       <Route path="/register" element={<AuthRoute><RegisterPage /></AuthRoute>} />
 
@@ -49,11 +52,14 @@ export default function App() {
       <Route path="/forecasting" element={<ProtectedRoute><MainLayout><ForecastingPage /></MainLayout></ProtectedRoute>} />
       <Route path="/reports" element={<ProtectedRoute><MainLayout><ReportsPage /></MainLayout></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><MainLayout><SettingsPage /></MainLayout></ProtectedRoute>} />
+      <Route path="/notifications" element={<ProtectedRoute><MainLayout><NotificationsPage /></MainLayout></ProtectedRoute>} />
       {/* <Route path="/help" element={<ProtectedRoute><MainLayout><HelpPage /></MainLayout></ProtectedRoute>} /> */}
       <Route path="/forgot-password" element={<AuthRoute><ForgotPasswordPage /></AuthRoute>} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="/logout" element={<ProtectedRoute><MainLayout><LogoutPage /></MainLayout></ProtectedRoute>} />
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+      <Toaster />
+    </>
   )
 }

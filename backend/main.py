@@ -11,7 +11,9 @@ app = FastAPI(title="Blood Bank API")
 # This allows your React frontend to talk to FastAPI
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://bloodline-sable.vercel.app"],  # tighten this later with your real frontend URL
+    allow_origins=["https://bloodline-sable.vercel.app",
+                    "https://humble-space-giggle-rj67555rw6r25w6j-5173.app.github.dev"
+                   ], 
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

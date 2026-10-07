@@ -5,9 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
+import { useToast } from "@/hooks/use-toast"
 
 export default function ResetPasswordPage() {
   const navigate = useNavigate()
+  const { toast } = useToast()
   const [searchParams] = useSearchParams()
   const token = searchParams.get("token")
 
@@ -56,9 +58,15 @@ export default function ResetPasswordPage() {
       setError("")
       await resetPassword(token, password)
       setSuccess(true)
+      toast({ title: "Password reset", description: "Your password has been updated successfully." })
       setTimeout(() => navigate("/login"), 3000)
     } catch (err) {
       setError(err instanceof Error ? err.message : "Reset failed")
+      toast({
+        title: "Reset failed",
+        description: err instanceof Error ? err.message : "Reset failed",
+        variant: "destructive",
+      })
     } finally {
       setIsLoading(false)
     }

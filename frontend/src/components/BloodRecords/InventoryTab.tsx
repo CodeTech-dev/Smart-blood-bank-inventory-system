@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useEffect, useState } from "react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -10,6 +10,8 @@ import { InventoryTabProps, InventoryItem } from "./types"
 import { getStatusBadge, filterInventoryData, formatDate } from "./utils"
 import Pagination from "@/components/Pagination"
 
+const PAGE_SIZE = 10
+
 export default function InventoryTab({ data, onAddClick, onEdit, onDelete }: InventoryTabProps) {
   // Local state for filters
   const [bloodGroupFilter, setBloodGroupFilter] = useFilters("all")
@@ -17,6 +19,16 @@ export default function InventoryTab({ data, onAddClick, onEdit, onDelete }: Inv
 
   // Filter the data based on selected filters
   const filteredData = filterInventoryData(data, bloodGroupFilter, statusFilter)
+  const [currentPage, setCurrentPage] = useState(1)
+  const totalPages = Math.max(1, Math.ceil(filteredData.length / PAGE_SIZE))
+  const paginatedData = filteredData.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE
+  )
+
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [filteredData.length])
 
   return (
     <>
@@ -72,7 +84,7 @@ export default function InventoryTab({ data, onAddClick, onEdit, onDelete }: Inv
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filteredData.map((item: InventoryItem) => (
+            {paginatedData.map((item: InventoryItem) => (
               <TableRow key={item.id}>
                 <TableCell className="font-medium">{item.bloodGroup}</TableCell>
                 <TableCell>{item.component}</TableCell>
@@ -98,7 +110,11 @@ export default function InventoryTab({ data, onAddClick, onEdit, onDelete }: Inv
             ))}
           </TableBody>
         </Table>
-        <Pagination currentPage={1} totalPages={3} />
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+        />
       </Card>
     </>
   )

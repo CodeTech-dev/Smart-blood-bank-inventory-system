@@ -5,8 +5,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
+import { useToast } from "@/hooks/use-toast"
 
 export default function ForgotPasswordPage() {
+  const { toast } = useToast()
   const [email, setEmail] = useState("")
   const [isLoading, setIsLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -22,8 +24,14 @@ export default function ForgotPasswordPage() {
       setError("")
       await forgotPassword(email)
       setSubmitted(true)
+      toast({ title: "Reset link sent", description: "Check your email for the password reset link." })
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong")
+      toast({
+        title: "Request failed",
+        description: err instanceof Error ? err.message : "Something went wrong",
+        variant: "destructive",
+      })
     } finally {
       setIsLoading(false)
     }

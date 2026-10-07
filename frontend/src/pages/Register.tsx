@@ -5,9 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
+import { useToast } from "@/hooks/use-toast"
 
 export default function RegisterPage() {
   const navigate = useNavigate()
+  const { toast } = useToast()
   const [username, setUsername] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -32,9 +34,15 @@ export default function RegisterPage() {
       setIsLoading(true)
       setError("")
       await register(username, email, password)
+      toast({ title: "Account created", description: "You can now sign in with your new account." })
       navigate("/login")
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed")
+      toast({
+        title: "Registration failed",
+        description: err instanceof Error ? err.message : "Registration failed",
+        variant: "destructive",
+      })
     } finally {
       setIsLoading(false)
     }

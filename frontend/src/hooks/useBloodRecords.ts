@@ -138,6 +138,10 @@ export function useBloodRecords() {
         })
 
         setDonationsData((prev) => [...prev, created])
+        if (created.screeningStatus === "Cleared") {
+          const freshInventory = await api.fetchInventory()
+          setInventoryData(freshInventory)
+        }
         toast({ title: "Success", description: "Donation recorded successfully" })
       } else if (activeTab === "transfusions") {
         if (!formData.patientId || !formData.bloodGroup || !formData.component || !formData.unitsRequested || !formData.dateTime || !formData.ward || !formData.clinicalIndication || !formData.transfusionStatus) {
@@ -159,6 +163,8 @@ export function useBloodRecords() {
         } as Parameters<typeof api.createTransfusion>[0])
 
         setTransfusionsData((prev) => [...prev, created])
+  const freshInventory = await api.fetchInventory()
+  setInventoryData(freshInventory)
         toast({ title: "Success", description: "Transfusion recorded successfully" })
       }
 
@@ -196,6 +202,10 @@ export function useBloodRecords() {
         })
 
         setDonationsData((prev) => prev.map((i) => (i.id === updated.id ? updated : i)))
+        if (updated.screeningStatus === "Cleared") {
+          const freshInventory = await api.fetchInventory()
+          setInventoryData(freshInventory)
+        }
         toast({ title: "Success", description: "Donation updated successfully" })
       } else if (activeTab === "transfusions") {
         const updated = await api.updateTransfusion(editingItem.id, {
@@ -212,10 +222,14 @@ export function useBloodRecords() {
         } as Partial<TransfusionItem>)
 
         setTransfusionsData((prev) => prev.map((i) => (i.id === updated.id ? updated : i)))
+        const freshInventory = await api.fetchInventory()
+        setInventoryData(freshInventory)
         toast({ title: "Success", description: "Transfusion updated successfully" })
       }
 
       closeModal()
+      const freshInventory = await api.fetchInventory()
+      setInventoryData(freshInventory)
     } catch (error) {
       toast({ title: "Error", description: error instanceof Error ? error.message : "Failed to update", variant: "destructive" })
     } finally {

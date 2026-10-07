@@ -12,6 +12,8 @@ import { formatDateTime } from "./utils"
 import { TransfusionsTabProps, TransfusionItem } from "./types"
 import Pagination from "@/components/Pagination"
 
+const PAGE_SIZE = 10
+
 function getStatusBadge(status: string) {
   switch (status) {
     case "Completed": return <Badge className="bg-green-100 text-green-700 hover:bg-green-100">Completed</Badge>
@@ -34,6 +36,16 @@ export default function TransfusionsTab({
     if (dateFilter && !item.dateTime.startsWith(dateFilter)) return false
     return true
   })
+  const [currentPage, setCurrentPage] = React.useState(1)
+  const totalPages = Math.max(1, Math.ceil(filteredData.length / PAGE_SIZE))
+  const paginatedData = filteredData.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE
+  )
+
+  React.useEffect(() => {
+    setCurrentPage(1)
+  }, [filteredData.length])
 
   return (
     <>
@@ -96,7 +108,7 @@ export default function TransfusionsTab({
                   </TableCell>
                 </TableRow>
               ) : (
-                filteredData.map((item: TransfusionItem) => (
+                paginatedData.map((item: TransfusionItem) => (
                   <TableRow key={item.id}>
                     <TableCell className="text-sm">{formatDateTime(item.dateTime)}</TableCell>
                     <TableCell>{item.bloodGroup}</TableCell>
@@ -130,7 +142,11 @@ export default function TransfusionsTab({
             </TableBody>
           </Table>
         </div>
-        <Pagination currentPage={1} totalPages={2} />
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+        />
       </Card>
     </>
   )

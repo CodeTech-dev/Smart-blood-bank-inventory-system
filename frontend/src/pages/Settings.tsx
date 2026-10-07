@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 // import { Switch } from "@/components/ui/switch"
 import { apiFetch } from "@/services/apiClient"
+import { useToast } from "@/hooks/use-toast"
 
 const bloodGroups = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"]
 
@@ -20,6 +21,8 @@ const defaultThresholds: Record<string, number> = {
 }
 
 export default function SettingsPage() {
+  const { toast } = useToast()
+
   const toBackend = (t: Record<string, number>) => ({
     a_pos: t["A+"] ?? 0, a_neg: t["A-"] ?? 0,
     b_pos: t["B+"] ?? 0, b_neg: t["B-"] ?? 0,
@@ -70,9 +73,13 @@ export default function SettingsPage() {
         method: "PUT",
         body: JSON.stringify(toBackend(thresholds)),
       })
-      alert("Settings saved successfully!")
+      toast({ title: "Success", description: "Threshold settings saved successfully" })
     } catch (err) {
-      alert(err instanceof Error ? err.message : "Failed to save settings.")
+      toast({
+        title: "Error",
+        description: err instanceof Error ? err.message : "Failed to save settings",
+        variant: "destructive",
+      })
     } finally {
       setIsSaving(false)
     }

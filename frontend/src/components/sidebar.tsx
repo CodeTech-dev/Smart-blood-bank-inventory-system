@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom"
 import { cn } from "@/lib/utils"
 import {
   LayoutDashboard,
+  Bell,
   Droplets,
   TrendingUp,
   FileText,
@@ -12,6 +13,7 @@ import {
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/notifications", label: "Notifications", icon: Bell },
   { href: "/blood-records", label: "Blood Records", icon: Droplets },
   { href: "/forecasting", label: "Forecasting", icon: TrendingUp },
   { href: "/reports", label: "Reports", icon: FileText },

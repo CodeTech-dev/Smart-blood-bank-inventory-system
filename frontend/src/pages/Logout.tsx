@@ -2,14 +2,17 @@ import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import { useToast } from "@/hooks/use-toast"
 
 export default function LogoutPage() {
   const navigate = useNavigate()
+  const { toast } = useToast()
   const [isLoggingOut, setIsLoggingOut] = useState(false)
 
   const handleConfirmLogout = () => {
     setIsLoggingOut(true)
     localStorage.removeItem("access_token")
+    toast({ title: "Signed out", description: "You have been logged out successfully." })
     // Full page reload clears all React state cleanly
     window.location.href = "/login"
   }

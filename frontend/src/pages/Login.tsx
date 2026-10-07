@@ -5,9 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
+import { useToast } from "@/hooks/use-toast"
 
 export default function LoginPage() {
   const navigate = useNavigate()
+  const { toast } = useToast()
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
@@ -22,9 +24,15 @@ export default function LoginPage() {
       setIsLoading(true)
       setError("")
       await login(username, password)
+      toast({ title: "Welcome back", description: "You have successfully signed in." })
       navigate("/")
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed")
+      toast({
+        title: "Login failed",
+        description: err instanceof Error ? err.message : "Login failed",
+        variant: "destructive",
+      })
     } finally {
       setIsLoading(false)
     }

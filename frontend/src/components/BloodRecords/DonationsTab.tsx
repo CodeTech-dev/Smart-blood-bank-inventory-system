@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -7,12 +8,26 @@ import { DonationsTabProps, DonationItem } from "./types"
 import { getStatusBadge, formatDate } from "./utils"
 import Pagination from "@/components/Pagination"
 
+const PAGE_SIZE = 10
+
 export default function DonationsTab({
   data,
   onAddClick,
   onEdit,
   onDelete,
 }: DonationsTabProps) {
+  const [currentPage, setCurrentPage] = useState(1)
+  const filteredData = data
+  const totalPages = Math.max(1, Math.ceil(filteredData.length / PAGE_SIZE))
+  const paginatedData = filteredData.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE
+  )
+
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [filteredData.length])
+
   return (
     <>
       {/* Filters Section */}
@@ -38,7 +53,7 @@ export default function DonationsTab({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {data.map((item: DonationItem) => (
+            {paginatedData.map((item: DonationItem) => (
               <TableRow key={item.id}>
                 <TableCell className="font-medium">{item.donorId}</TableCell>
                 <TableCell>{item.bloodGroup}</TableCell>
@@ -63,7 +78,11 @@ export default function DonationsTab({
             ))}
           </TableBody>
         </Table>
-        <Pagination currentPage={1} totalPages={2} />
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+        />
       </Card>
     </>
   )
