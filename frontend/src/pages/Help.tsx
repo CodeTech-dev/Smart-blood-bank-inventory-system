@@ -45,7 +45,7 @@ export default function HelpPage() {
               <CardHeader className="pb-2">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-red-50 rounded-lg">
-                    <item.icon className="h-5 w-5 text-[#A32D2D]" />
+                    <item.icon className="h-5 w-5 text-primary" />
                   </div>
                   <CardTitle className="text-base font-medium">{item.title}</CardTitle>
                 </div>

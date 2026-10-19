@@ -29,7 +29,7 @@ export default function LogoutPage() {
           <div className="flex justify-center">
             <div className="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center">
               <svg
-                className="w-7 h-7 text-[#A32D2D]"
+                className="w-7 h-7 text-primary"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -63,7 +63,7 @@ export default function LogoutPage() {
               Cancel
             </Button>
             <Button
-              className="flex-1 bg-[#A32D2D] hover:bg-[#8a2626] text-white"
+              className="flex-1 bg-primary hover:bg-primary-hover text-primary-foreground"
               onClick={handleConfirmLogout}
               disabled={isLoggingOut}
             >

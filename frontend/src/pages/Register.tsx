@@ -101,7 +101,7 @@ export default function RegisterPage() {
             />
           </div>
           <Button
-            className="w-full bg-[#A32D2D] hover:bg-[#8a2626] text-white"
+            className="w-full bg-primary hover:bg-primary-hover text-primary-foreground"
             onClick={handleRegister}
             disabled={isLoading}
           >
@@ -109,7 +109,7 @@ export default function RegisterPage() {
           </Button>
           <p className="text-center text-sm text-gray-500">
             Already have an account?{" "}
-            <Link to="/login" className="text-[#A32D2D] hover:underline font-medium">
+            <Link to="/login" className="text-primary hover:underline font-medium">
               Sign in
             </Link>
           </p>

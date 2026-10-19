@@ -78,7 +78,7 @@ export default function TransfusionsTab({
           onChange={(e) => setDateFilter(e.target.value)}
         />
 
-        <Button onClick={onAddClick} className="ml-auto bg-[#A32D2D] hover:bg-[#8a2626] text-white">
+        <Button onClick={onAddClick} className="ml-auto bg-primary hover:bg-primary-hover text-primary-foreground">
           Record Transfusion
         </Button>
       </div>

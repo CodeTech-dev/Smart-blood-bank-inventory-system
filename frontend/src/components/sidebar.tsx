@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils"
 import {
   LayoutDashboard,
   Bell,
+  Droplet,
   Droplets,
   TrendingUp,
   FileText,
@@ -25,34 +26,27 @@ const bottomItems = [
   { href: "/logout", label: "Logout", icon: LogOut },
 ]
 
-function BloodDropIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-    >
-      <path d="M12 2C12 2 5 10 5 15C5 18.866 8.134 22 12 22C15.866 22 19 18.866 19 15C19 10 12 2 12 2Z" />
-    </svg>
-  )
-}
-
 export function Sidebar() {
   const location = useLocation()
   const pathname = location.pathname
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-64 bg-white border-r border-gray-200 flex flex-col">
+    <aside className="fixed inset-y-0 left-0 w-[260px] bg-sidebar border-r border-sidebar-border flex flex-col">
       {/* Logo */}
-      <div className="p-6 border-b border-gray-100">
-        <Link to="/" className="flex items-center gap-3">
-          <BloodDropIcon className="h-8 w-8 text-[#A32D2D]" />
-          <span className="font-semibold text-lg text-gray-900">BloodLine</span>
+      <div className="h-16 px-5 border-b border-sidebar-border">
+        <Link to="/" className="flex h-full items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
+            <Droplet className="h-5 w-5 text-white" />
+          </span>
+          <span className="text-lg font-bold leading-tight">
+            <span className="text-white">Blood</span>
+            <span className="text-[#EF4444]">Line</span>
+          </span>
         </Link>
       </div>
 
       {/* Main Navigation */}
-      <nav className="flex-1 py-4">
+      <nav className="flex-1 px-3 py-4">
         <ul className="space-y-1">
           {navItems.map((item) => {
             const isActive = pathname === item.href
@@ -61,13 +55,16 @@ export function Sidebar() {
                 <Link
                   to={item.href}
                   className={cn(
-                    "flex items-center gap-3 px-6 py-3 text-sm font-medium transition-colors",
+                    "relative flex items-center gap-3 h-10 px-3 rounded text-sm font-medium transition-colors",
                     isActive
-                      ? "bg-red-50 text-[#A32D2D] border-l-4 border-[#A32D2D] pl-5"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                      ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                      : "text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-white"
                   )}
                 >
-                  <item.icon className="h-5 w-5" />
+                  {isActive && (
+                    <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r bg-primary" />
+                  )}
+                  <item.icon className="h-[18px] w-[18px] shrink-0" />
                   {item.label}
                 </Link>
               </li>
@@ -77,15 +74,15 @@ export function Sidebar() {
       </nav>
 
       {/* Bottom Navigation */}
-      <div className="border-t border-gray-100 py-4">
+      <div className="border-t border-sidebar-border px-3 py-3">
         <ul className="space-y-1">
           {bottomItems.map((item) => (
             <li key={item.href}>
               <Link
                 to={item.href}
-                className="flex items-center gap-3 px-6 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
+                className="relative flex items-center gap-3 h-10 px-3 rounded text-sm font-medium transition-colors text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-white"
               >
-                <item.icon className="h-5 w-5" />
+                <item.icon className="h-[18px] w-[18px] shrink-0" />
                 {item.label}
               </Link>
             </li>

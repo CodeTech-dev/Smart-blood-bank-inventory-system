@@ -185,7 +185,7 @@ export default function SettingsPage() {
       {/* Save Button */}
       <div className="flex justify-end">
         <Button
-          className="bg-[#A32D2D] hover:bg-[#8a2626] text-white px-8"
+          className="bg-primary hover:bg-primary-hover text-primary-foreground px-8"
           onClick={handleSave}
           disabled={isSaving}
         >

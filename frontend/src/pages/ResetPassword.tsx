@@ -30,7 +30,7 @@ export default function ResetPasswordPage() {
             </p>
             <Link
               to="/forgot-password"
-              className="block text-sm text-[#A32D2D] hover:underline font-medium"
+              className="block text-sm text-primary hover:underline font-medium"
             >
               Request new reset link
             </Link>
@@ -124,7 +124,7 @@ export default function ResetPasswordPage() {
                 />
               </div>
               <Button
-                className="w-full bg-[#A32D2D] hover:bg-[#8a2626] text-white"
+                className="w-full bg-primary hover:bg-primary-hover text-primary-foreground"
                 onClick={handleReset}
                 disabled={isLoading}
               >

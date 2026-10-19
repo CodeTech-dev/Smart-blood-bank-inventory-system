@@ -74,7 +74,7 @@ export default function LoginPage() {
             />
           </div>
           <Button
-            className="w-full bg-[#A32D2D] hover:bg-[#8a2626] text-white"
+            className="w-full bg-primary hover:bg-primary-hover text-primary-foreground"
             onClick={handleLogin}
             disabled={isLoading}
           >
@@ -83,14 +83,14 @@ export default function LoginPage() {
             <div className="text-center">
               <Link
                 to="/forgot-password"
-                className="text-sm text-[#A32D2D] hover:underline"
+                className="text-sm text-primary hover:underline"
               >
                 Forgot your password?
               </Link>
             </div>
             <p className="text-center text-sm text-slate-500">
             Don't have an account?{" "}
-            <Link to="/register" className="text-[#A32D2D] hover:underline font-medium">
+            <Link to="/register" className="text-primary hover:underline font-medium">
               Register
             </Link>
           </p>

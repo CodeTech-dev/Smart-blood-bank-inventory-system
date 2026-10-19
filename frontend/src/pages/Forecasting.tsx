@@ -171,7 +171,7 @@ export default function ForecastingPage() {
         </div>
 
         <Button
-          className="bg-[#A32D2D] hover:bg-[#8a2626] text-white"
+          className="bg-primary hover:bg-primary-hover text-primary-foreground"
           onClick={handleRunForecast}
           disabled={isLoading}
         >
@@ -259,7 +259,7 @@ export default function ForecastingPage() {
                         <TableRow
                           key={`${f.bloodGroup}-${f.component}`}
                           className={`cursor-pointer ${
-                            isSelected ? "bg-slate-50 border-l-2 border-[#A32D2D]" : "hover:bg-slate-50"
+                            isSelected ? "bg-slate-50 border-l-2 border-primary" : "hover:bg-slate-50"
                           }`}
                           onClick={() =>
                             setSelectedRow({
@@ -333,10 +333,10 @@ export default function ForecastingPage() {
                   <Line
                     type="monotone"
                     dataKey="units"
-                    stroke="#A32D2D"
+                    stroke="#DC2626"
                     strokeWidth={2}
                     name="Units Used"
-                    dot={{ fill: "#A32D2D", strokeWidth: 2 }}
+                    dot={{ fill: "#DC2626", strokeWidth: 2 }}
                     connectNulls={false}
                   />
                 </LineChart>

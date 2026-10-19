@@ -291,7 +291,7 @@ export default function ReportsPage() {
                   <Tooltip />
                   <Legend />
                   <Line type="monotone" dataKey="donations" stroke="#22c55e" strokeWidth={2} name="Donations" dot={{ fill: "#22c55e", strokeWidth: 2 }} />
-                  <Line type="monotone" dataKey="transfusions" stroke="#A32D2D" strokeWidth={2} name="Transfusions" dot={{ fill: "#A32D2D", strokeWidth: 2 }} />
+                  <Line type="monotone" dataKey="transfusions" stroke="#DC2626" strokeWidth={2} name="Transfusions" dot={{ fill: "#DC2626", strokeWidth: 2 }} />
                 </LineChart>
               </ResponsiveContainer>
             )}

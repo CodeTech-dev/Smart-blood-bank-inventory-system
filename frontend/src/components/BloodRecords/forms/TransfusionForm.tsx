@@ -125,7 +125,7 @@ export default function TransfusionForm({
           Cancel
         </Button>
         <Button
-          className="flex-1 bg-[#A32D2D] hover:bg-[#8a2626] text-white"
+          className="flex-1 bg-primary hover:bg-primary-hover text-primary-foreground"
           onClick={onSave}
           disabled={isLoading}
         >
