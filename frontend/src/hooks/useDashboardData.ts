@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import * as api from "@/services/bloodRecordsApi"
 import { apiFetch } from "@/services/apiClient"
 import { InventoryItem, TransfusionItem } from "@/components/BloodRecords/types"
+import { useToast } from "@/hooks/use-toast"
 
 const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"]
 
@@ -15,30 +16,59 @@ export function useDashboardData() {
   const [transfusions, setTransfusions] = useState<TransfusionItem[]>([])
   const [thresholds, setThresholds] = useState<Record<string, number>>(DEFAULT_THRESHOLDS)
   const [dataLoading, setDataLoading] = useState(true)
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null)
+  const [isRefreshing, setIsRefreshing] = useState(false)
+  const { toast } = useToast()
+
+  const fetchAll = useCallback(async () => {
+    const [inv, trans, settingsRes] = await Promise.all([
+      api.fetchInventory(),
+      api.fetchTransfusions(),
+      apiFetch("/settings/"),
+    ])
+    const settingsData = await settingsRes.json()
+    setInventory(inv)
+    setTransfusions(trans)
+    setThresholds({
+      "A+": settingsData.a_pos, "A-": settingsData.a_neg,
+      "B+": settingsData.b_pos, "B-": settingsData.b_neg,
+      "O+": settingsData.o_pos, "O-": settingsData.o_neg,
+      "AB+": settingsData.ab_pos, "AB-": settingsData.ab_neg,
+    })
+    setLastUpdated(new Date())
+  }, [])
 
   useEffect(() => {
     const load = async () => {
       try {
-        const [inv, trans, settingsRes] = await Promise.all([
-          api.fetchInventory(),
-          api.fetchTransfusions(),
-          apiFetch("/settings/"),
-        ])
-        const settingsData = await settingsRes.json()
-        setInventory(inv)
-        setTransfusions(trans)
-        setThresholds({
-          "A+": settingsData.a_pos, "A-": settingsData.a_neg,
-          "B+": settingsData.b_pos, "B-": settingsData.b_neg,
-          "O+": settingsData.o_pos, "O-": settingsData.o_neg,
-          "AB+": settingsData.ab_pos, "AB-": settingsData.ab_neg,
+        await fetchAll()
+      } catch {
+        toast({
+          title: "Error",
+          description: "Failed to load dashboard data",
+          variant: "destructive",
         })
       } finally {
         setDataLoading(false)
       }
     }
     load()
-  }, [])
+  }, [fetchAll, toast])
+
+  const refetch = async () => {
+    setIsRefreshing(true)
+    try {
+      await fetchAll()
+    } catch {
+      toast({
+        title: "Refresh failed",
+        description: "Could not update dashboard data",
+        variant: "destructive",
+      })
+    } finally {
+      setIsRefreshing(false)
+    }
+  }
 
   const bloodInventory = BLOOD_GROUPS.map((group) => {
     const units = inventory
@@ -148,5 +178,8 @@ export function useDashboardData() {
     unitsUsedToday,
     alerts,
     suggestions,
+    lastUpdated,
+    isRefreshing,
+    refetch,
   }
 }

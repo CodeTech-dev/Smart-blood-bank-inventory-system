@@ -21,7 +21,6 @@ export interface FormData {
   unitsUsed: string
   dateTime: string
   ward: string
-  doctor: string
   unitsRequested: string
   clinicalIndication: string
   transfusionStatus: string
@@ -59,7 +58,6 @@ export interface TransfusionItem {
   unitsUsed: number
   dateTime: string
   ward: string
-  doctor?: string
   clinicalIndication: string
   status: string
   loggedBy: string

@@ -8,7 +8,6 @@ import ForecastingPage from './pages/Forecasting'
 import ReportsPage from './pages/Reports'
 import SettingsPage from './pages/Settings'
 import NotificationsPage from './pages/Notifications'
-// import HelpPage from './pages/Help'
 import LogoutPage from './pages/Logout'
 import LoginPage from './pages/Login'
 import RegisterPage from './pages/Register'
@@ -53,7 +52,6 @@ export default function App() {
       <Route path="/reports" element={<ProtectedRoute><MainLayout><ReportsPage /></MainLayout></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><MainLayout><SettingsPage /></MainLayout></ProtectedRoute>} />
       <Route path="/notifications" element={<ProtectedRoute><MainLayout><NotificationsPage /></MainLayout></ProtectedRoute>} />
-      {/* <Route path="/help" element={<ProtectedRoute><MainLayout><HelpPage /></MainLayout></ProtectedRoute>} /> */}
       <Route path="/forgot-password" element={<AuthRoute><ForgotPasswordPage /></AuthRoute>} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="/logout" element={<ProtectedRoute><MainLayout><LogoutPage /></MainLayout></ProtectedRoute>} />

@@ -40,21 +40,21 @@ export default function BloodRecordsPage() {
     <div className="space-y-6">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900">Blood Records</h1>
-        <p className="text-sm text-gray-500 mt-1">Manage inventory, donations and transfusions</p>
+        <h1 className="text-2xl font-bold text-foreground">Blood Records</h1>
+        <p className="text-sm text-muted-foreground mt-1">Manage inventory, donations and transfusions</p>
       </div>
 
       {/* Tab Navigation */}
-      <div className="border-b border-gray-200">
+      <div className="border-b border-border">
         <nav className="flex gap-8">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`pb-3 text-sm font-medium border-b-2 transition-colors ${
+              className={`pb-3 -mb-px text-xs font-semibold uppercase tracking-wide border-b-2 transition-colors ${
                 activeTab === tab.id
                   ? "border-primary text-primary"
-                  : "border-transparent text-gray-500 hover:text-gray-700"
+                  : "border-transparent text-slate-500 hover:text-slate-700"
               }`}
             >
               {tab.label}
@@ -68,17 +68,17 @@ export default function BloodRecordsPage() {
         <Card>
           <CardContent className="p-6 space-y-3 animate-pulse">
             <div className="flex gap-4 mb-4">
-              <div className="h-9 w-44 bg-gray-200 rounded-md" />
-              <div className="h-9 w-44 bg-gray-200 rounded-md" />
+              <div className="h-9 w-44 bg-slate-200 rounded-md" />
+              <div className="h-9 w-44 bg-slate-200 rounded-md" />
             </div>
             {[...Array(5)].map((_, i) => (
               <div key={i} className="flex gap-4">
-                <div className="h-5 w-16 bg-gray-200 rounded" />
-                <div className="h-5 w-32 bg-gray-200 rounded" />
-                <div className="h-5 w-12 bg-gray-200 rounded" />
-                <div className="h-5 w-24 bg-gray-200 rounded" />
-                <div className="h-5 w-24 bg-gray-200 rounded" />
-                <div className="h-5 w-16 bg-gray-200 rounded" />
+                <div className="h-5 w-16 bg-slate-200 rounded" />
+                <div className="h-5 w-32 bg-slate-200 rounded" />
+                <div className="h-5 w-12 bg-slate-200 rounded" />
+                <div className="h-5 w-24 bg-slate-200 rounded" />
+                <div className="h-5 w-24 bg-slate-200 rounded" />
+                <div className="h-5 w-16 bg-slate-200 rounded" />
               </div>
             ))}
           </CardContent>
@@ -150,7 +150,7 @@ export default function BloodRecordsPage() {
         onClose={() => setDeleteTarget(null)}
         title="Delete Record"
       >
-        <p className="text-sm text-gray-600 mb-6">
+        <p className="text-sm text-muted-foreground mb-6">
           Are you sure you want to delete this record? This action cannot be undone.
         </p>
         <div className="flex gap-3">
@@ -163,7 +163,7 @@ export default function BloodRecordsPage() {
             Cancel
           </Button>
           <Button
-            className="flex-1 bg-red-600 hover:bg-red-700 text-white"
+            className="flex-1 bg-destructive hover:bg-[#BE123C] text-white"
             onClick={confirmDelete}
             disabled={isLoading}
           >

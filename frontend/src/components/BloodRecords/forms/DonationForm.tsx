@@ -16,9 +16,9 @@ export default function DonationForm({
   return (
     <div className="space-y-4">
       {/* Donor ID Field */}
-      <div>
-        <Label>
-          Donor ID <span className="text-red-500">*</span>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+          Donor ID <span className="text-status-critical">*</span>
         </Label>
         <Input
           placeholder="Enter donor ID"
@@ -28,9 +28,9 @@ export default function DonationForm({
       </div>
 
       {/* Blood Group Field */}
-      <div>
-        <Label>
-          Blood Group <span className="text-red-500">*</span>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+          Blood Group <span className="text-status-critical">*</span>
         </Label>
         <Select value={formData.bloodGroup} onValueChange={(v) => setFormData({ ...formData, bloodGroup: v })}>
           <SelectTrigger>
@@ -47,9 +47,9 @@ export default function DonationForm({
       </div>
 
       {/* Quantity Field */}
-      <div>
-        <Label>
-          Quantity (units) <span className="text-red-500">*</span>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+          Quantity (units) <span className="text-status-critical">*</span>
         </Label>
         <Input
           type="number"
@@ -60,9 +60,9 @@ export default function DonationForm({
       </div>
 
       {/* Donation Date Field */}
-      <div>
-        <Label>
-          Donation Date <span className="text-red-500">*</span>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+          Donation Date <span className="text-status-critical">*</span>
         </Label>
         <Input
           type="date"
@@ -72,9 +72,9 @@ export default function DonationForm({
       </div>
 
       {/* Screening Status Field */}
-      <div>
-        <Label>
-          Screening Status <span className="text-red-500">*</span>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+          Screening Status <span className="text-status-critical">*</span>
         </Label>
         <Select value={formData.screeningStatus} onValueChange={(v) => setFormData({ ...formData, screeningStatus: v })}>
           <SelectTrigger>

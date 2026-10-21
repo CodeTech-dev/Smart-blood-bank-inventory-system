@@ -5,7 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { Badge } from "@/components/ui/badge"
+import StatusBadge from "@/components/ui/StatusBadge"
 import { MoreHorizontal } from "lucide-react"
 import { BLOOD_GROUPS, WARDS } from "./constants"
 import { formatDateTime } from "./utils"
@@ -13,15 +13,6 @@ import { TransfusionsTabProps, TransfusionItem } from "./types"
 import Pagination from "@/components/Pagination"
 
 const PAGE_SIZE = 10
-
-function getStatusBadge(status: string) {
-  switch (status) {
-    case "Completed": return <Badge className="bg-green-100 text-green-700 hover:bg-green-100">Completed</Badge>
-    case "Issued": return <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100">Issued</Badge>
-    case "Cancelled": return <Badge className="bg-red-100 text-red-700 hover:bg-red-100">Cancelled</Badge>
-    default: return <Badge className="bg-amber-100 text-amber-700 hover:bg-amber-100">Pending</Badge>
-  }
-}
 
 export default function TransfusionsTab({
   data, onAddClick, onEdit, onDelete,
@@ -103,22 +94,22 @@ export default function TransfusionsTab({
             <TableBody>
               {filteredData.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={9} className="text-center py-8 text-gray-400 text-sm">
-                    No transfusion records found
+                  <TableCell colSpan={9} className="py-10 text-center text-sm text-slate-400">
+                      No records found
                   </TableCell>
                 </TableRow>
               ) : (
                 paginatedData.map((item: TransfusionItem) => (
                   <TableRow key={item.id}>
-                    <TableCell className="text-sm">{formatDateTime(item.dateTime)}</TableCell>
-                    <TableCell>{item.bloodGroup}</TableCell>
+                    <TableCell className="tnum border-l-4 border-l-transparent">{formatDateTime(item.dateTime)}</TableCell>
+                    <TableCell className="tnum font-semibold">{item.bloodGroup}</TableCell>
                     <TableCell>{item.component}</TableCell>
                     <TableCell className="text-sm">{item.clinicalIndication}</TableCell>
                     <TableCell className="text-sm">{item.ward}</TableCell>
-                    <TableCell className="text-sm">
+                    <TableCell className="tnum text-sm">
                       {item.unitsRequested} req / {item.unitsUsed} issued
                     </TableCell>
-                    <TableCell>{getStatusBadge(item.status)}</TableCell>
+                    <TableCell><StatusBadge status={item.status} /></TableCell>
                     <TableCell className="text-sm font-mono">{item.loggedBy}</TableCell>
                     <TableCell>
                       <DropdownMenu>
@@ -130,7 +121,7 @@ export default function TransfusionsTab({
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem onClick={() => onEdit(item)}>Edit</DropdownMenuItem>
                           <DropdownMenuItem>View Details</DropdownMenuItem>
-                          <DropdownMenuItem className="text-red-600" onClick={() => onDelete(item.id)}>
+                          <DropdownMenuItem className="text-destructive" onClick={() => onDelete(item.id)}>
                             Delete
                           </DropdownMenuItem>
                         </DropdownMenuContent>
@@ -146,6 +137,8 @@ export default function TransfusionsTab({
           currentPage={currentPage}
           totalPages={totalPages}
           onPageChange={setCurrentPage}
+          totalItems={filteredData.length}
+          pageSize={PAGE_SIZE}
         />
       </Card>
     </>

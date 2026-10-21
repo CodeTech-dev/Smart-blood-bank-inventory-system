@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { Badge } from "@/components/ui/badge"
+import StatusBadge from "@/components/ui/StatusBadge"
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts"
 import { Play, Brain, AlertTriangle } from "lucide-react"
 import { getForecast, ForecastResponse } from "@/services/predictionApi"
@@ -113,8 +113,8 @@ export default function ForecastingPage() {
     <div className="space-y-6">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-semibold text-slate-900">Forecasting</h1>
-        <p className="text-sm text-slate-500 mt-1">
+        <h1 className="text-2xl font-bold text-foreground">Forecasting</h1>
+        <p className="text-sm text-muted-foreground mt-1">
           Blood demand prediction · Select filters and run forecast
         </p>
       </div>
@@ -122,7 +122,7 @@ export default function ForecastingPage() {
       {/* Control Bar */}
       <div className="flex flex-wrap items-end gap-4">
         <div className="space-y-1">
-          <p className="text-xs text-slate-500 font-medium">Blood Group</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Blood Group</p>
           <Select value={bloodGroup} onValueChange={setBloodGroup}>
             <SelectTrigger className="w-44">
               <SelectValue />
@@ -137,7 +137,7 @@ export default function ForecastingPage() {
         </div>
 
         <div className="space-y-1">
-          <p className="text-xs text-slate-500 font-medium">Component</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Component</p>
           <Select value={component} onValueChange={setComponent}>
             <SelectTrigger className="w-44">
               <SelectValue />
@@ -152,7 +152,7 @@ export default function ForecastingPage() {
         </div>
 
         <div className="space-y-1">
-          <p className="text-xs text-slate-500 font-medium">Horizon</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Horizon</p>
           <Select
             value={String(horizon)}
             onValueChange={(v) => setHorizon(Number(v))}
@@ -182,25 +182,25 @@ export default function ForecastingPage() {
 
       {/* Error state */}
       {error && (
-        <Card className="border-red-200">
+        <Card className="border-status-critical-border bg-status-critical-bg">
           <CardContent className="p-4 flex items-start gap-3">
-            <AlertTriangle className="h-5 w-5 text-red-500 mt-0.5 shrink-0" />
-            <p className="text-sm text-red-700">{error}</p>
+            <AlertTriangle className="h-5 w-5 text-status-critical mt-0.5 shrink-0" />
+            <p className="text-sm text-status-critical-text">{error}</p>
           </CardContent>
         </Card>
       )}
 
       {/* Empty state — before first run */}
       {!hasRun && !isLoading && !error && (
-        <Card className="border-slate-200">
+        <Card className="border-border">
           <CardContent className="p-12 flex flex-col items-center text-center">
-            <div className="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mb-4">
-              <Brain className="h-7 w-7 text-slate-400" />
+            <div className="w-14 h-14 rounded bg-slate-100 flex items-center justify-center mb-4">
+            <Brain className="h-7 w-7 text-slate-500" />
             </div>
-            <p className="text-base font-medium text-slate-700">
+            <p className="text-base font-medium text-foreground">
               Select filters and click Run Forecast
             </p>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               Results will appear here after running
             </p>
           </CardContent>
@@ -209,18 +209,21 @@ export default function ForecastingPage() {
 
       {/* Loading state */}
       {isLoading && (
-        <Card className="border-slate-200">
-          <CardContent className="p-12 flex justify-center">
-            <p className="text-sm text-slate-400">Generating forecast...</p>
+        <Card className="border-border">
+          <CardContent className="p-12 flex flex-col items-center justify-center">
+            <div className="w-14 h-14 rounded bg-slate-100 flex items-center justify-center mb-4">
+              <Brain className="h-7 w-7 text-slate-500" />
+            </div>
+            <p className="text-sm text-muted-foreground">Generating forecast...</p>
           </CardContent>
         </Card>
       )}
 
       {/* Forecast Results Table */}
       {hasRun && !isLoading && forecast && (
-        <Card className="border-slate-200">
+        <Card className="border-border">
           <CardHeader>
-            <CardTitle className="text-lg font-medium">
+            <CardTitle className="text-lg font-semibold text-foreground">
               Forecast Results —{" "}
               {forecast.targetMonth
                 ? getMonthName(forecast.targetMonth)
@@ -230,11 +233,12 @@ export default function ForecastingPage() {
           </CardHeader>
           <CardContent>
             {filteredForecasts.length === 0 ? (
-              <p className="text-sm text-slate-400 py-8 text-center">
+              <p className="text-sm text-muted-foreground py-8 text-center">
                 No results match the selected filters
               </p>
             ) : (
               <>
+                <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -259,7 +263,7 @@ export default function ForecastingPage() {
                         <TableRow
                           key={`${f.bloodGroup}-${f.component}`}
                           className={`cursor-pointer ${
-                            isSelected ? "bg-slate-50 border-l-2 border-primary" : "hover:bg-slate-50"
+                            isSelected ? "bg-slate-50" : "hover:bg-slate-50"
                           }`}
                           onClick={() =>
                             setSelectedRow({
@@ -268,24 +272,20 @@ export default function ForecastingPage() {
                             })
                           }
                         >
-                          <TableCell className="font-medium">
+                          <TableCell className={`tnum font-semibold border-l-4 ${isSelected ? "border-l-primary" : "border-l-transparent"}`}>
                             {f.bloodGroup}
                           </TableCell>
                           <TableCell>{f.component}</TableCell>
-                          <TableCell className="text-right font-medium">
+                          <TableCell className="tnum text-right font-semibold">
                             {f.status === "insufficient_history" ? (
-                              <span className="text-slate-400 text-sm">
-                                Insufficient history
-                              </span>
+                              <StatusBadge status="Insufficient history" />
                             ) : (
                               f.predictedUnits
                             )}
                           </TableCell>
                           <TableCell>
                             {uncertain && (
-                              <Badge className="bg-amber-100 text-amber-700 hover:bg-amber-100 text-xs">
-                                Higher uncertainty
-                              </Badge>
+                              <StatusBadge status="Higher uncertainty" />
                             )}
                           </TableCell>
                         </TableRow>
@@ -293,7 +293,8 @@ export default function ForecastingPage() {
                     })}
                   </TableBody>
                 </Table>
-                <p className="text-xs text-slate-400 mt-3">
+                </div>
+                <p className="text-xs text-muted-foreground mt-3">
                   Click any row to view historical usage below
                 </p>
               </>
@@ -304,9 +305,9 @@ export default function ForecastingPage() {
 
       {/* Historical Chart — appears when a row is clicked */}
       {selectedRow && (
-        <Card className="border-slate-200">
+        <Card className="border-border">
           <CardHeader>
-            <CardTitle className="text-lg font-medium">
+            <CardTitle className="text-lg font-semibold text-foreground">
               Historical Usage — {selectedRow.bloodGroup}{" "}
               {selectedRow.component}
             </CardTitle>
@@ -314,10 +315,13 @@ export default function ForecastingPage() {
           <CardContent>
             {historicalData.every((d) => d.units === 0) ? (
               <div className="flex flex-col items-center justify-center py-12 text-center">
-                <p className="text-sm font-medium text-slate-700">
+                <div className="w-10 h-10 rounded bg-slate-100 flex items-center justify-center mx-auto mb-3">
+                  <Brain className="h-5 w-5 text-slate-500" />
+                </div>
+                <p className="text-sm font-medium text-foreground">
                   No historical data yet
                 </p>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   Transfusion records for {selectedRow.bloodGroup}{" "}
                   {selectedRow.component} will appear here once recorded
                 </p>
@@ -325,9 +329,9 @@ export default function ForecastingPage() {
             ) : (
               <ResponsiveContainer width="100%" height={260}>
                 <LineChart data={historicalData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                  <XAxis dataKey="month" tick={{ fontSize: 12 }} />
-                  <YAxis tick={{ fontSize: 12 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                  <XAxis dataKey="month" tick={{ fontSize: 12, fill: "#64748B" }} />
+                  <YAxis tick={{ fontSize: 12, fill: "#64748B" }} />
                   <Tooltip />
                   <Legend />
                   <Line
@@ -343,7 +347,7 @@ export default function ForecastingPage() {
               </ResponsiveContainer>
             )}
             {isHighUncertainty(selectedRow.bloodGroup, selectedRow.component) && (
-              <p className="text-xs text-amber-600 mt-3">
+              <p className="text-xs text-status-warn-text mt-3">
                 ⚠ {selectedRow.bloodGroup} {selectedRow.component} has higher
                 month-to-month variability. Treat predictions as a rough guide.
               </p>

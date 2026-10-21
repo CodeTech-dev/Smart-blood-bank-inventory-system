@@ -17,9 +17,9 @@ export default function InventoryForm({
   return (
     <div className="space-y-4">
       {/* Blood Group Field */}
-      <div>
-        <Label>
-          Blood Group <span className="text-red-500">*</span>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+          Blood Group <span className="text-status-critical">*</span>
         </Label>
         <Select value={formData.bloodGroup} onValueChange={(v) => setFormData({ ...formData, bloodGroup: v })}>
           <SelectTrigger>
@@ -36,9 +36,9 @@ export default function InventoryForm({
       </div>
 
       {/* Blood Component Field */}
-      <div>
-        <Label>
-          Blood Component <span className="text-red-500">*</span>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+          Blood Component <span className="text-status-critical">*</span>
         </Label>
         <Select value={formData.component} onValueChange={(v) => setFormData({ ...formData, component: v })}>
           <SelectTrigger>
@@ -55,9 +55,9 @@ export default function InventoryForm({
       </div>
 
       {/* Quantity Field */}
-      <div>
-        <Label>
-          Quantity <span className="text-red-500">*</span>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+          Quantity <span className="text-status-critical">*</span>
         </Label>
         <Input
           type="number"
@@ -68,9 +68,9 @@ export default function InventoryForm({
       </div>
 
       {/* Collection Date Field */}
-      <div>
-        <Label>
-          Collection Date <span className="text-red-500">*</span>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+          Collection Date <span className="text-status-critical">*</span>
         </Label>
         <Input
           type="date"
@@ -80,20 +80,20 @@ export default function InventoryForm({
       </div>
 
       {/* Expiry Date Field (Auto-populated) */}
-      <div>
-        <Label>Expiry Date</Label>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">Expiry Date</Label>
         <Input
           type="date"
           value={formData.expiryDate}
           onChange={(e) => setFormData({ ...formData, expiryDate: e.target.value })}
           disabled
-          className="bg-gray-50 cursor-not-allowed"
+          className="bg-slate-50 cursor-not-allowed"
         />
-        <p className="text-xs text-gray-500 mt-1">Auto-calculated (35 days from collection date)</p>
+        <p className="text-xs text-muted-foreground mt-1">Auto-calculated (35 days from collection date)</p>
       </div>
 
-      <div className="p-3 bg-gray-50 rounded-md border border-gray-200">
-        <p className="text-xs text-gray-500">
+      <div className="bg-slate-50 border border-border rounded p-3 text-xs text-muted-foreground">
+        <p>
           ⓘ Status is automatically calculated based on quantity, 
           expiry date, and your configured thresholds in Settings.
         </p>

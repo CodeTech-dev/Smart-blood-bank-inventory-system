@@ -1,11 +1,13 @@
 import { useState } from "react"
 import { useNavigate, Link } from "react-router-dom"
 import { login } from "@/services/authApi"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
+import { Lock, User } from "lucide-react"
+import AuthLayout, { authLabelClass } from "@/components/auth/AuthLayout"
+import PasswordInput from "@/components/auth/PasswordInput"
 
 export default function LoginPage() {
   const navigate = useNavigate()
@@ -39,63 +41,57 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md shadow-md">
-        <CardHeader className="text-center pb-2">
-          <div className="flex justify-center mb-3">
-            <img src="/favicon.svg" alt="BloodLine" className="w-12 h-12" />
+    <AuthLayout title="Welcome back" subtitle="Sign in to your account">
+      <div className="space-y-4">
+        {error && (
+          <div className="rounded border border-status-critical-border bg-status-critical-bg px-3 py-2 text-sm text-status-critical-text">
+            {error}
           </div>
-          <CardTitle className="text-2xl text-gray-900">BloodLine</CardTitle>
-          <p className="text-sm text-gray-500 mt-1">Sign in to your account</p>
-        </CardHeader>
-        <CardContent className="space-y-4 pt-4">
-          {error && (
-            <div className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md p-3">
-              {error}
-            </div>
-          )}
-          <div className="space-y-1">
-            <Label>Username</Label>
+        )}
+
+        <div className="space-y-1.5">
+          <Label className={authLabelClass}>Username</Label>
+          <div className="relative">
             <Input
+              className="pr-10"
               placeholder="Enter your username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleLogin()}
             />
+            <User className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
           </div>
-          <div className="space-y-1">
-            <Label>Password</Label>
-            <Input
-              type="password"
-              placeholder="Enter your password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleLogin()}
-            />
-          </div>
-          <Button
-            className="w-full bg-primary hover:bg-primary-hover text-primary-foreground"
-            onClick={handleLogin}
-            disabled={isLoading}
-          >
-            {isLoading ? "Signing in..." : "Sign In"}
-          </Button>
-            <div className="text-center">
-              <Link
-                to="/forgot-password"
-                className="text-sm text-primary hover:underline"
-              >
-                Forgot your password?
-              </Link>
-            </div>
-            <p className="text-center text-sm text-slate-500">
-            Don't have an account?{" "}
-            <Link to="/register" className="text-primary hover:underline font-medium">
-              Register
+        </div>
+
+        <div className="space-y-1.5">
+          <Label className={authLabelClass}>Password</Label>
+          <PasswordInput
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && handleLogin()}
+          />
+          <div className="text-right">
+            <Link to="/forgot-password" className="text-sm text-primary hover:underline">
+              Forgot your password?
             </Link>
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+          </div>
+        </div>
+
+        <Button
+          className="w-full bg-primary hover:bg-primary-hover text-primary-foreground"
+          onClick={handleLogin}
+          disabled={isLoading}
+        >
+          <Lock className="h-4 w-4 mr-2" />
+          {isLoading ? "Signing in..." : "Sign In"}
+        </Button>
+
+        <p className="text-center text-sm text-muted-foreground">
+          Don't have an account?{" "}
+          <Link to="/register" className="text-primary hover:underline font-medium">Register</Link>
+        </p>
+      </div>
+    </AuthLayout>
   )
 }

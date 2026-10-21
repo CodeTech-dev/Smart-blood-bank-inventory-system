@@ -1,11 +1,13 @@
 import { useState } from "react"
 import { useNavigate, useSearchParams, Link } from "react-router-dom"
 import { resetPassword } from "@/services/authApi"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
+import { AlertTriangle, Check } from "lucide-react"
+import AuthLayout, { authLabelClass } from "@/components/auth/AuthLayout"
+import PasswordInput from "@/components/auth/PasswordInput"
+import PasswordStrength from "@/components/auth/PasswordStrength"
 
 export default function ResetPasswordPage() {
   const navigate = useNavigate()
@@ -21,22 +23,20 @@ export default function ResetPasswordPage() {
 
   if (!token) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-100">
-        <Card className="w-full max-w-md shadow-md border-slate-200">
-          <CardContent className="p-8 text-center space-y-4">
-            <p className="text-sm font-medium text-red-600">Invalid reset link</p>
-            <p className="text-sm text-slate-500">
-              This link is missing a reset token. Please request a new one.
-            </p>
-            <Link
-              to="/forgot-password"
-              className="block text-sm text-primary hover:underline font-medium"
-            >
-              Request new reset link
-            </Link>
-          </CardContent>
-        </Card>
-      </div>
+      <AuthLayout
+        title="Invalid reset link"
+        subtitle="This link is missing a reset token"
+      >
+        <div className="flex flex-col items-center text-center space-y-4">
+          <AlertTriangle className="h-8 w-8 text-status-critical" />
+          <p className="text-sm text-muted-foreground">
+            This link is missing a reset token. Please request a new one.
+          </p>
+          <Link to="/forgot-password" className="text-primary hover:underline font-medium">
+            Request a new reset link
+          </Link>
+        </div>
+      </AuthLayout>
     )
   }
 
@@ -73,67 +73,55 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-100">
-      <Card className="w-full max-w-md shadow-md border-slate-200">
-        <CardHeader className="text-center pb-2">
-          <div className="flex justify-center mb-3">
-            <img src="/favicon.svg" alt="BloodLine" className="w-12 h-12" />
+    <AuthLayout
+      title="Set new password"
+      subtitle="Choose a strong password for your account"
+    >
+      {success ? (
+        <div className="flex flex-col items-center text-center space-y-4 py-4">
+          <div className="w-12 h-12 rounded-full bg-status-ok-bg border border-status-ok-border flex items-center justify-center">
+            <Check className="h-6 w-6 text-status-ok" />
           </div>
-          <CardTitle className="text-2xl text-slate-900">Set New Password</CardTitle>
-          <p className="text-sm text-slate-500 mt-1">
-            Choose a strong password for your account
-          </p>
-        </CardHeader>
-        <CardContent className="space-y-4 pt-4">
-          {success ? (
-            <div className="text-center space-y-4 py-4">
-              <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mx-auto">
-                <span className="text-green-600 text-xl">✓</span>
-              </div>
-              <p className="text-sm font-medium text-slate-900">
-                Password reset successfully
-              </p>
-              <p className="text-sm text-slate-500">
-                Redirecting you to sign in...
-              </p>
+          <p className="font-semibold text-foreground">Password reset successfully</p>
+          <p className="text-sm text-muted-foreground">Redirecting you to sign in...</p>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {error && (
+            <div className="rounded border border-status-critical-border bg-status-critical-bg px-3 py-2 text-sm text-status-critical-text">
+              {error}
             </div>
-          ) : (
-            <>
-              {error && (
-                <div className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md p-3">
-                  {error}
-                </div>
-              )}
-              <div className="space-y-1">
-                <Label>New Password</Label>
-                <Input
-                  type="password"
-                  placeholder="At least 8 characters"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-              </div>
-              <div className="space-y-1">
-                <Label>Confirm New Password</Label>
-                <Input
-                  type="password"
-                  placeholder="Repeat your new password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleReset()}
-                />
-              </div>
-              <Button
-                className="w-full bg-primary hover:bg-primary-hover text-primary-foreground"
-                onClick={handleReset}
-                disabled={isLoading}
-              >
-                {isLoading ? "Resetting..." : "Reset Password"}
-              </Button>
-            </>
           )}
-        </CardContent>
-      </Card>
-    </div>
+          <div className="space-y-1.5">
+            <Label className={authLabelClass}>New Password</Label>
+            <PasswordInput
+              placeholder="At least 8 characters"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <PasswordStrength password={password} />
+          </div>
+          <div className="space-y-1.5">
+            <Label className={authLabelClass}>Confirm New Password</Label>
+            <PasswordInput
+              placeholder="Repeat your new password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && handleReset()}
+            />
+            {confirmPassword && confirmPassword !== password && (
+              <p className="text-xs text-status-critical-text">Passwords do not match</p>
+            )}
+          </div>
+          <Button
+            className="w-full bg-primary hover:bg-primary-hover text-primary-foreground"
+            onClick={handleReset}
+            disabled={isLoading}
+          >
+            {isLoading ? "Resetting..." : "Reset Password"}
+          </Button>
+        </div>
+      )}
+    </AuthLayout>
   )
 }

@@ -5,7 +5,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { MoreHorizontal, Filter } from "lucide-react"
 import { DonationsTabProps, DonationItem } from "./types"
-import { getStatusBadge, formatDate } from "./utils"
+import { formatDate } from "./utils"
+import StatusBadge from "@/components/ui/StatusBadge"
 import Pagination from "@/components/Pagination"
 
 const PAGE_SIZE = 10
@@ -36,7 +37,7 @@ export default function DonationsTab({
           <Filter className="h-4 w-4 mr-2" />
           Filter
         </Button>
-        <Button onClick={onAddClick}>Add Donation</Button>
+        <Button onClick={onAddClick} className="bg-primary hover:bg-primary-hover text-primary-foreground">Add Donation</Button>
       </div>
 
       {/* Donations Table */}
@@ -53,13 +54,17 @@ export default function DonationsTab({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {paginatedData.map((item: DonationItem) => (
+            {paginatedData.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={6} className="py-10 text-center text-sm text-slate-400">No records found</TableCell>
+              </TableRow>
+            ) : paginatedData.map((item: DonationItem) => (
               <TableRow key={item.id}>
-                <TableCell className="font-medium">{item.donorId}</TableCell>
-                <TableCell>{item.bloodGroup}</TableCell>
-                <TableCell>{item.quantity}</TableCell>
-                <TableCell>{formatDate(item.donationDate)}</TableCell>
-                <TableCell>{getStatusBadge(item.screeningStatus)}</TableCell>
+                <TableCell className={`font-medium border-l-4 ${item.screeningStatus === "Rejected" || item.screeningStatus === "Reactive" ? "border-l-status-critical" : "border-l-transparent"}`}>{item.donorId}</TableCell>
+                <TableCell className="tnum font-semibold">{item.bloodGroup}</TableCell>
+                <TableCell className="tnum">{item.quantity}</TableCell>
+                <TableCell className="tnum">{formatDate(item.donationDate)}</TableCell>
+                <TableCell><StatusBadge status={item.screeningStatus} /></TableCell>
                 <TableCell>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -70,7 +75,7 @@ export default function DonationsTab({
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onClick={() => onEdit(item)}>Edit</DropdownMenuItem>
                       <DropdownMenuItem>View Details</DropdownMenuItem>
-                      <DropdownMenuItem className="text-red-600" onClick={() => onDelete(item.id)}>Delete</DropdownMenuItem>
+                      <DropdownMenuItem className="text-destructive" onClick={() => onDelete(item.id)}>Delete</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>
@@ -82,6 +87,8 @@ export default function DonationsTab({
           currentPage={currentPage}
           totalPages={totalPages}
           onPageChange={setCurrentPage}
+          totalItems={filteredData.length}
+          pageSize={PAGE_SIZE}
         />
       </Card>
     </>

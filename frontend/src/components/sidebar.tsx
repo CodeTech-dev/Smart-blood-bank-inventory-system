@@ -8,7 +8,6 @@ import {
   TrendingUp,
   FileText,
   Settings,
-  // HelpCircle,
   LogOut,
 } from "lucide-react"
 
@@ -22,7 +21,6 @@ const navItems = [
 ]
 
 const bottomItems = [
-  // { href: "/help", label: "Help Center", icon: HelpCircle },
   { href: "/logout", label: "Logout", icon: LogOut },
 ]
 

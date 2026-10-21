@@ -170,12 +170,12 @@ export default function ReportsPage() {
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Reports</h1>
-          <p className="text-sm text-gray-500 mt-1">Analytics and performance metrics</p>
+          <h1 className="text-2xl font-bold text-foreground">Reports</h1>
+          <p className="text-sm text-muted-foreground mt-1">Analytics and performance metrics</p>
         </div>
         <Card>
           <CardContent className="p-12 flex justify-center">
-            <p className="text-sm text-gray-400">Loading report data...</p>
+            <p className="text-sm text-muted-foreground">Loading report data...</p>
           </CardContent>
         </Card>
       </div>
@@ -185,13 +185,13 @@ export default function ReportsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900">Reports</h1>
-        <p className="text-sm text-gray-500 mt-1">Analytics and performance metrics</p>
+        <h1 className="text-2xl font-bold text-foreground">Reports</h1>
+        <p className="text-sm text-muted-foreground mt-1">Analytics and performance metrics</p>
       </div>
 
       <div className="flex items-end gap-4 flex-wrap">
         <div className="space-y-1">
-          <Label className="text-sm">Range</Label>
+          <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">Range</Label>
           <Select value={preset} onValueChange={handlePresetChange}>
             <SelectTrigger className="w-44">
               <SelectValue />
@@ -205,7 +205,7 @@ export default function ReportsPage() {
         {preset === "Custom" && (
           <>
             <div className="space-y-1">
-              <Label className="text-sm">From</Label>
+              <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">From</Label>
               <Input
                 type="date"
                 value={fromDate}
@@ -214,7 +214,7 @@ export default function ReportsPage() {
               />
             </div>
             <div className="space-y-1">
-              <Label className="text-sm">To</Label>
+              <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">To</Label>
               <Input
                 type="date"
                 value={toDate}
@@ -234,21 +234,21 @@ export default function ReportsPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-500">Total Donations</p>
-            <p className="text-2xl font-semibold text-gray-900">{totalDonations.toLocaleString()}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Total Donations</p>
+            <p className="tnum text-3xl font-bold text-foreground">{totalDonations.toLocaleString()}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-500">Total Transfusions</p>
-            <p className="text-2xl font-semibold text-gray-900">{totalTransfusions.toLocaleString()}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Total Transfusions</p>
+            <p className="tnum text-3xl font-bold text-foreground">{totalTransfusions.toLocaleString()}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-500">Units Expired (Wastage)</p>
-            <p className="text-2xl font-semibold text-red-600">{unitsExpired.toLocaleString()}</p>
-            <p className="text-xs text-amber-600 mt-1">{wastageRate}% wastage rate</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Units Expired (Wastage)</p>
+            <p className="tnum text-3xl font-bold text-status-critical">{unitsExpired.toLocaleString()}</p>
+            <p className="text-xs text-status-warn-text mt-1">{wastageRate}% wastage rate</p>
           </CardContent>
         </Card>
       </div>
@@ -256,19 +256,19 @@ export default function ReportsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg font-medium">Wastage Trend</CardTitle>
+            <CardTitle className="text-lg font-semibold text-foreground">Wastage Trend</CardTitle>
           </CardHeader>
           <CardContent>
             {wastageData.length === 0 ? (
-              <p className="text-sm text-gray-400 py-16 text-center">No expired units in this range</p>
+              <p className="text-sm text-muted-foreground py-16 text-center">No expired units in this range</p>
             ) : (
               <ResponsiveContainer width="100%" height={250}>
                 <BarChart data={wastageData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                  <XAxis dataKey="month" tick={{ fontSize: 12 }} />
-                  <YAxis tick={{ fontSize: 12 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                  <XAxis dataKey="month" tick={{ fontSize: 12, fill: "#64748B" }} />
+                  <YAxis tick={{ fontSize: 12, fill: "#64748B" }} />
                   <Tooltip />
-                  <Bar dataKey="expired" fill="#dc2626" name="Expired Units" />
+                  <Bar dataKey="expired" fill="#E11D48" name="Expired Units" />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -277,20 +277,20 @@ export default function ReportsPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg font-medium">Donation vs Transfusion Trend</CardTitle>
+            <CardTitle className="text-lg font-semibold text-foreground">Donation vs Transfusion Trend</CardTitle>
           </CardHeader>
           <CardContent>
             {trendData.length === 0 ? (
-              <p className="text-sm text-gray-400 py-16 text-center">No data in this range</p>
+              <p className="text-sm text-muted-foreground py-16 text-center">No data in this range</p>
             ) : (
               <ResponsiveContainer width="100%" height={250}>
                 <LineChart data={trendData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                  <XAxis dataKey="month" tick={{ fontSize: 12 }} />
-                  <YAxis tick={{ fontSize: 12 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                  <XAxis dataKey="month" tick={{ fontSize: 12, fill: "#64748B" }} />
+                  <YAxis tick={{ fontSize: 12, fill: "#64748B" }} />
                   <Tooltip />
                   <Legend />
-                  <Line type="monotone" dataKey="donations" stroke="#22c55e" strokeWidth={2} name="Donations" dot={{ fill: "#22c55e", strokeWidth: 2 }} />
+                  <Line type="monotone" dataKey="donations" stroke="#10B981" strokeWidth={2} name="Donations" dot={{ fill: "#10B981", strokeWidth: 2 }} />
                   <Line type="monotone" dataKey="transfusions" stroke="#DC2626" strokeWidth={2} name="Transfusions" dot={{ fill: "#DC2626", strokeWidth: 2 }} />
                 </LineChart>
               </ResponsiveContainer>
@@ -301,7 +301,7 @@ export default function ReportsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg font-medium">Summary by Blood Group</CardTitle>
+          <CardTitle className="text-lg font-semibold text-foreground">Summary by Blood Group</CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
@@ -317,12 +317,12 @@ export default function ReportsPage() {
             <TableBody>
               {bloodGroupSummary.map((item) => (
                 <TableRow key={item.bloodGroup}>
-                  <TableCell className="font-medium">{item.bloodGroup}</TableCell>
-                  <TableCell className="text-right">{item.donated}</TableCell>
-                  <TableCell className="text-right">{item.transfused}</TableCell>
-                  <TableCell className="text-right text-red-600">{item.expired}</TableCell>
-                  <TableCell className={`text-right font-medium ${
-                    item.netChange < 0 ? "text-red-600" : "text-green-600"
+                  <TableCell className="tnum font-semibold">{item.bloodGroup}</TableCell>
+                  <TableCell className="tnum text-right">{item.donated}</TableCell>
+                  <TableCell className="tnum text-right">{item.transfused}</TableCell>
+                  <TableCell className="tnum text-right text-status-critical-text">{item.expired}</TableCell>
+                  <TableCell className={`tnum text-right font-medium ${
+                    item.netChange < 0 ? "text-status-critical-text" : "text-status-ok-text"
                   }`}>
                     {item.netChange > 0 ? `+${item.netChange}` : item.netChange}
                   </TableCell>

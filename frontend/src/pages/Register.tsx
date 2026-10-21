@@ -1,11 +1,14 @@
 import { useState } from "react"
 import { useNavigate, Link } from "react-router-dom"
 import { register } from "@/services/authApi"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
+import { ArrowRight } from "lucide-react"
+import AuthLayout, { authLabelClass } from "@/components/auth/AuthLayout"
+import PasswordInput from "@/components/auth/PasswordInput"
+import PasswordStrength from "@/components/auth/PasswordStrength"
 
 export default function RegisterPage() {
   const navigate = useNavigate()
@@ -49,72 +52,70 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md shadow-md">
-        <CardHeader className="text-center pb-2">
-          <div className="flex justify-center mb-3">
-            <img src="/favicon.svg" alt="BloodLine" className="w-12 h-12" />
+    <AuthLayout title="Create account" subtitle="Register for BloodLine access">
+      <div className="space-y-4">
+        {error && (
+          <div className="rounded border border-status-critical-border bg-status-critical-bg px-3 py-2 text-sm text-status-critical-text">
+            {error}
           </div>
-          <CardTitle className="text-2xl text-gray-900">Create Account</CardTitle>
-          <p className="text-sm text-gray-500 mt-1">Register for Blood Bank access</p>
-        </CardHeader>
-        <CardContent className="space-y-4 pt-4">
-          {error && (
-            <div className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md p-3">
-              {error}
-            </div>
+        )}
+
+        <div className="space-y-1.5">
+          <Label className={authLabelClass}>Username</Label>
+          <Input
+            placeholder="Choose a username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <Label className={authLabelClass}>Email</Label>
+          <Input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <Label className={authLabelClass}>Password</Label>
+          <PasswordInput
+            placeholder="At least 8 characters"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <PasswordStrength password={password} />
+        </div>
+
+        <div className="space-y-1.5">
+          <Label className={authLabelClass}>Confirm Password</Label>
+          <PasswordInput
+            placeholder="Repeat your password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && handleRegister()}
+          />
+          {confirmPassword && confirmPassword !== password && (
+            <p className="text-xs text-status-critical-text">Passwords do not match</p>
           )}
-          <div className="space-y-1">
-            <Label>Username</Label>
-            <Input
-              placeholder="Choose a username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-            />
-          </div>
-          <div className="space-y-1">
-            <Label>Email</Label>
-            <Input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
-          <div className="space-y-1">
-            <Label>Password</Label>
-            <Input
-              type="password"
-              placeholder="At least 8 characters"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
-          <div className="space-y-1">
-            <Label>Confirm Password</Label>
-            <Input
-              type="password"
-              placeholder="Repeat your password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleRegister()}
-            />
-          </div>
-          <Button
-            className="w-full bg-primary hover:bg-primary-hover text-primary-foreground"
-            onClick={handleRegister}
-            disabled={isLoading}
-          >
-            {isLoading ? "Creating account..." : "Create Account"}
-          </Button>
-          <p className="text-center text-sm text-gray-500">
-            Already have an account?{" "}
-            <Link to="/login" className="text-primary hover:underline font-medium">
-              Sign in
-            </Link>
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+        </div>
+
+        <Button
+          className="w-full bg-primary hover:bg-primary-hover text-primary-foreground"
+          onClick={handleRegister}
+          disabled={isLoading}
+        >
+          {isLoading ? "Creating account..." : "Create Account"}
+          <ArrowRight className="h-4 w-4 ml-2" />
+        </Button>
+
+        <p className="text-center text-sm text-muted-foreground">
+          Already have an account?{" "}
+          <Link to="/login" className="text-primary hover:underline font-medium">Sign in</Link>
+        </p>
+      </div>
+    </AuthLayout>
   )
 }

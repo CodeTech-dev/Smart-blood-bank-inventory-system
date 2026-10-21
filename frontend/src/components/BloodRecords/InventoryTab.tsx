@@ -7,7 +7,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { MoreHorizontal } from "lucide-react"
 import { BLOOD_GROUPS, INVENTORY_STATUSES } from "./constants"
 import { InventoryTabProps, InventoryItem } from "./types"
-import { getStatusBadge, filterInventoryData, formatDate } from "./utils"
+import { filterInventoryData, formatDate } from "./utils"
+import StatusBadge from "@/components/ui/StatusBadge"
 import Pagination from "@/components/Pagination"
 
 const PAGE_SIZE = 10
@@ -64,7 +65,7 @@ export default function InventoryTab({ data, onAddClick, onEdit, onDelete }: Inv
           </Select>
         </div>
 
-        <Button onClick={onAddClick} className="ml-auto">
+        <Button onClick={onAddClick} className="ml-auto bg-primary hover:bg-primary-hover text-primary-foreground">
           Add Stock
         </Button>
       </div>
@@ -84,14 +85,18 @@ export default function InventoryTab({ data, onAddClick, onEdit, onDelete }: Inv
             </TableRow>
           </TableHeader>
           <TableBody>
-            {paginatedData.map((item: InventoryItem) => (
+            {paginatedData.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={7} className="py-10 text-center text-sm text-slate-400">No records found</TableCell>
+              </TableRow>
+            ) : paginatedData.map((item: InventoryItem) => (
               <TableRow key={item.id}>
-                <TableCell className="font-medium">{item.bloodGroup}</TableCell>
+                <TableCell className={`tnum font-semibold ${item.status === "Low" || item.status === "Expired" ? "border-l-4 border-l-status-critical" : "border-l-4 border-l-transparent"}`}>{item.bloodGroup}</TableCell>
                 <TableCell>{item.component}</TableCell>
-                <TableCell>{item.quantity}</TableCell>
-                <TableCell>{formatDate(item.collectionDate)}</TableCell>
-                <TableCell>{formatDate(item.expiryDate)}</TableCell>
-                <TableCell>{getStatusBadge(item.status)}</TableCell>
+                <TableCell className="tnum">{item.quantity}</TableCell>
+                <TableCell className="tnum">{formatDate(item.collectionDate)}</TableCell>
+                <TableCell className="tnum">{formatDate(item.expiryDate)}</TableCell>
+                <TableCell><StatusBadge status={item.status} /></TableCell>
                 <TableCell>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -102,7 +107,7 @@ export default function InventoryTab({ data, onAddClick, onEdit, onDelete }: Inv
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onClick={() => onEdit(item)}>Edit</DropdownMenuItem>
                       <DropdownMenuItem>View Details</DropdownMenuItem>
-                      <DropdownMenuItem className="text-red-600" onClick={() => onDelete(item.id)}>Delete</DropdownMenuItem>
+                      <DropdownMenuItem className="text-destructive" onClick={() => onDelete(item.id)}>Delete</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>
@@ -114,6 +119,8 @@ export default function InventoryTab({ data, onAddClick, onEdit, onDelete }: Inv
           currentPage={currentPage}
           totalPages={totalPages}
           onPageChange={setCurrentPage}
+          totalItems={filteredData.length}
+          pageSize={PAGE_SIZE}
         />
       </Card>
     </>

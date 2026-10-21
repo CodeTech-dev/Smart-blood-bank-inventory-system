@@ -12,14 +12,14 @@ export default function TransfusionForm({
   formData, setFormData, onClose, onSave, isLoading = false,
 }: TransfusionFormProps) {
   return (
-    <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
+    <div className="space-y-4">
 
       {/* Patient Info */}
-      <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-2">
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 border-b border-border pb-1 pt-2">
         Patient Info
       </p>
-      <div>
-        <Label>Patient ID <span className="text-red-500">*</span></Label>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">Patient ID <span className="text-status-critical">*</span></Label>
         <Input
           placeholder="Enter patient ID"
           value={formData.patientId}
@@ -28,11 +28,11 @@ export default function TransfusionForm({
       </div>
 
       {/* Blood & Units */}
-      <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-2">
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 border-b border-border pb-1 pt-2">
         Blood Request
       </p>
-      <div>
-        <Label>Blood Group <span className="text-red-500">*</span></Label>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">Blood Group <span className="text-status-critical">*</span></Label>
         <Select value={formData.bloodGroup} onValueChange={(v) => setFormData({ ...formData, bloodGroup: v })}>
           <SelectTrigger><SelectValue placeholder="Select blood group" /></SelectTrigger>
           <SelectContent>
@@ -40,8 +40,8 @@ export default function TransfusionForm({
           </SelectContent>
         </Select>
       </div>
-      <div>
-        <Label>Blood Component <span className="text-red-500">*</span></Label>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">Blood Component <span className="text-status-critical">*</span></Label>
         <Select value={formData.component} onValueChange={(v) => setFormData({ ...formData, component: v })}>
           <SelectTrigger><SelectValue placeholder="Select component" /></SelectTrigger>
           <SelectContent>
@@ -50,8 +50,8 @@ export default function TransfusionForm({
         </Select>
       </div>
       <div className="flex gap-3">
-        <div className="flex-1">
-          <Label>Units Requested <span className="text-red-500">*</span></Label>
+        <div className="flex-1 space-y-1.5">
+          <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">Units Requested <span className="text-status-critical">*</span></Label>
           <Input
             type="number"
             placeholder="Requested"
@@ -59,8 +59,8 @@ export default function TransfusionForm({
             onChange={(e) => setFormData({ ...formData, unitsRequested: e.target.value })}
           />
         </div>
-        <div className="flex-1">
-          <Label>Units Issued</Label>
+        <div className="flex-1 space-y-1.5">
+          <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">Units Issued</Label>
           <Input
             type="number"
             placeholder="Issued"
@@ -71,11 +71,11 @@ export default function TransfusionForm({
       </div>
 
       {/* Clinical Info */}
-      <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-2">
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 border-b border-border pb-1 pt-2">
         Clinical Info
       </p>
-      <div>
-        <Label>Clinical Indication <span className="text-red-500">*</span></Label>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">Clinical Indication <span className="text-status-critical">*</span></Label>
         <Input
           placeholder="Enter clinical indication"
           value={formData.clinicalIndication}
@@ -83,27 +83,27 @@ export default function TransfusionForm({
         />
       </div>
       {/* Logistics */}
-      <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide pt-2">
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 border-b border-border pb-1 pt-2">
         Logistics
       </p>
-      <div>
-        <Label>Requesting Ward <span className="text-red-500">*</span></Label>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">Requesting Ward <span className="text-status-critical">*</span></Label>
         <Input
           placeholder="Enter requesting ward"
           value={formData.ward}
           onChange={(e) => setFormData({ ...formData, ward: e.target.value })}
         />
       </div>
-      <div>
-        <Label>Date & Time <span className="text-red-500">*</span></Label>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">Date & Time <span className="text-status-critical">*</span></Label>
         <Input
           type="datetime-local"
           value={formData.dateTime}
           onChange={(e) => setFormData({ ...formData, dateTime: e.target.value })}
         />
       </div>
-      <div>
-        <Label>Status <span className="text-red-500">*</span></Label>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">Status <span className="text-status-critical">*</span></Label>
         <Select value={formData.transfusionStatus} onValueChange={(v) => setFormData({ ...formData, transfusionStatus: v })}>
           <SelectTrigger><SelectValue placeholder="Select status" /></SelectTrigger>
           <SelectContent>
@@ -111,8 +111,8 @@ export default function TransfusionForm({
           </SelectContent>
         </Select>
       </div>
-      <div>
-        <Label>Logged By (Initials)</Label>
+      <div className="space-y-1.5">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-slate-600">Logged By (Initials)</Label>
         <Input
           placeholder="e.g. AO"
           value={formData.loggedBy}

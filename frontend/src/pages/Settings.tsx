@@ -3,7 +3,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-// import { Switch } from "@/components/ui/switch"
 import { apiFetch } from "@/services/apiClient"
 import { useToast } from "@/hooks/use-toast"
 
@@ -38,9 +37,6 @@ export default function SettingsPage() {
   })
 
   const [thresholds, setThresholds] = useState<Record<string, number>>(defaultThresholds)
-  // const [facilityName, setFacilityName] = useState("Central Blood Bank")
-  // const [storageTemp, setStorageTemp] = useState("4.2")
-  // const [emailNotifications, setEmailNotifications] = useState(true)
   const [isSaving, setIsSaving] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
@@ -88,7 +84,7 @@ export default function SettingsPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <p className="text-sm text-gray-500">Loading settings...</p>
+        <p className="text-sm text-muted-foreground">Loading settings...</p>
       </div>
     )
   }
@@ -97,33 +93,36 @@ export default function SettingsPage() {
     <div className="space-y-6 max-w-3xl">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900">Settings</h1>
-        <p className="text-sm text-gray-500 mt-1">Configure alert thresholds and system preferences</p>
+        <h1 className="text-2xl font-bold text-foreground">Settings</h1>
+        <p className="text-sm text-muted-foreground mt-1">Configure alert thresholds and system preferences</p>
       </div>
 
       {/* Alert Thresholds */}
       <Card>
-        <CardHeader>
-          <CardTitle className="text-lg font-medium">Alert Thresholds</CardTitle>
+        <CardHeader className="border-b border-border">
+          <CardTitle className="text-lg font-semibold text-foreground">Alert Thresholds</CardTitle>
           <CardDescription>
             Set minimum stock levels for each blood group. When inventory falls below these levels, a low stock alert will be triggered.
           </CardDescription>
         </CardHeader>
         <CardContent>
+          <p className="text-xs text-muted-foreground mb-4">
+            Set a minimum unit count per blood group. A value of 0 means not configured and no alerts will fire.
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {bloodGroups.map((group) => (
               <div key={group} className="flex items-center gap-4">
-                <Label className="w-16 font-medium text-gray-900">{group}</Label>
+                <Label className="tnum text-sm font-bold text-foreground w-16">{group}</Label>
                 <div className="flex-1">
                   <div className="relative">
                     <Input
                       type="number"
-                      min="0"
+                      min={0}
                       value={thresholds[group]}
                       onChange={(e) => handleThresholdChange(group, e.target.value)}
                       className="pr-12"
                     />
-                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-500">
+                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
                       units
                     </span>
                   </div>
@@ -133,54 +132,6 @@ export default function SettingsPage() {
           </div>
         </CardContent>
       </Card>
-
-      {/* System Settings */}
-      {/* <Card>
-        <CardHeader>
-          <CardTitle className="text-lg font-medium">System</CardTitle>
-          <CardDescription>
-            General system configuration and notification preferences.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="space-y-2">
-            <Label htmlFor="facilityName">Facility Name</Label>
-            <Input
-              id="facilityName"
-              value={facilityName}
-              onChange={(e) => setFacilityName(e.target.value)}
-              placeholder="Enter facility name"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="storageTemp">Default Storage Temperature (°C)</Label>
-            <Input
-              id="storageTemp"
-              type="number"
-              step="0.1"
-              value={storageTemp}
-              onChange={(e) => setStorageTemp(e.target.value)}
-              placeholder="Enter temperature"
-              className="w-32"
-            />
-          </div>
-
-          <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
-              <Label htmlFor="emailNotifications">Email Notifications</Label>
-              <p className="text-sm text-gray-500">
-                Receive email alerts for critical stock levels and expiring units
-              </p>
-            </div>
-            <Switch
-              id="emailNotifications"
-              checked={emailNotifications}
-              onCheckedChange={setEmailNotifications}
-            />
-          </div>
-        </CardContent>
-      </Card> */}
 
       {/* Save Button */}
       <div className="flex justify-end">
